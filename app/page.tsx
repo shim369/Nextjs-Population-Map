@@ -26,7 +26,6 @@ export default function Home() {
   const chartRef = useRef<HTMLCanvasElement | null>(null);
 
   const getApiKey = () => {
-    // .env ファイルから API キーを読み込む
     const apiKey = process.env.API_KEY;
     if (!apiKey) {
       throw new Error('API_KEY is not set in the .env file.');
@@ -63,9 +62,9 @@ export default function Home() {
   
 
   const formattedData = data?.map((prefecture, index) => ({
-    prefCode: index + 1, // 仮の値、適切な値に置き換える必要があります
+    prefCode: index + 1,
     prefName: prefecture.prefName,
-    year: [{ year: prefecture.year, value: 0 }], // 適切な初期値を設定
+    year: [{ year: prefecture.year, value: 0 }],
   })) || [];
 
   useEffect(() => {
