@@ -1,0 +1,13 @@
+.flexBox {
+    display: flex;
+    width: 100%;
+}
+
+.leftBox {
+    width: 20%;
+    padding: 20px 2%;
+}
+
+.rightBox {
+    width: auto;
+}
