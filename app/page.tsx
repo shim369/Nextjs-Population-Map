@@ -80,7 +80,7 @@ export default function Home() {
         <p>{error}</p>
       ) : (
         <div>
-          <h1>Data from API:</h1>
+          <h1>Data from API</h1>
           <div className={styles.flexBox}>
             <ul className={styles.leftBox}>
               {data?.map((prefecture) => (
