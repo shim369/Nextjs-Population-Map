@@ -9,13 +9,15 @@ interface PopulationChartProps {
   selectedPrefectures: number[];
 }
 
-
 export type PrefecturesData = {
-  data: any;
   prefCode: number;
   prefName: string;
-  checked: boolean;
+  year: PopulationData[];
+}
+
+export type PopulationData = {
   year: number;
+  value: number;
 }
 
 export default function Home() {
@@ -32,7 +34,8 @@ export default function Home() {
     }
     return apiKey;
   }
-  const fetchData = async () => {
+
+  const fetchPrefecturesData = async () => {
     try {
       const apiKey = getApiKey();
       const response = await axios.get('https://opendata.resas-portal.go.jp/api/v1/prefectures', {
@@ -40,8 +43,24 @@ export default function Home() {
           'X-API-KEY': apiKey,
         },
       });
-      console.log('Data retrieved:', response.data);
-      setData(response.data.result);
+      const prefecturesData = response.data.result;
+
+      const populationDataPromises = prefecturesData.map(async (prefecture: any) => {
+        const populationResponse = await axios.get(`https://opendata.resas-portal.go.jp/api/v1/population/composition/perYear?prefCode=${prefecture.prefCode}`, {
+          headers: {
+            'X-API-KEY': apiKey,
+          },
+        });
+        const populationData = populationResponse.data.result.data.find((item: any) => item.label === '総人口');
+        return {
+          prefCode: prefecture.prefCode,
+          prefName: prefecture.prefName,
+          year: populationData ? populationData.data : [],
+        };
+      });
+
+      const prefecturesPopulationData = await Promise.all(populationDataPromises);
+      setData(prefecturesPopulationData);
       setLoading(false);
     } catch (error) {
       console.error('Error:', error);
@@ -59,16 +78,9 @@ export default function Home() {
       setSelectedPrefectures((prevSelected) => [...prevSelected, prefCode]);
     }
   }
-  
-
-  const formattedData = data?.map((prefecture, index) => ({
-    prefCode: index + 1,
-    prefName: prefecture.prefName,
-    year: [{ year: prefecture.year, value: 0 }],
-  })) || [];
 
   useEffect(() => {
-    fetchData();
+    fetchPrefecturesData();
   }, []);
 
   return (
@@ -95,9 +107,9 @@ export default function Home() {
                 </li>
               ))}
             </ul>
-            <PopulationChart data={formattedData} selectedPrefectures={selectedPrefectures} />
+            <PopulationChart data={data} selectedPrefectures={selectedPrefectures} />
+          </div>
         </div>
-      </div>
       )}
     </div>
   );
