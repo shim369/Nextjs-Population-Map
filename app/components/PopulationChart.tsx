@@ -91,7 +91,7 @@ const PopulationChart: React.FC<PopulationChartProps> = ({ data, selectedPrefect
   }
 
     if (loading) {
-      return <div className={styles.loading2}>Loading...</div>;
+      return <div className={styles.loading2}>都道府県を選択するとグラフが表示されます</div>;
     }
 
   return (
