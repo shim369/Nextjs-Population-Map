@@ -6,6 +6,9 @@ import PopulationChart from './components/PopulationChart';
 import styles from './page.module.css'
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
+import ElderlyPopulationChart from './components/ElderlyPopulationChart';
+import WorkingAgePopulationChart from './components/WorkingAgePopulationChart';
+import YouthPopulationChart from './components/YouthPopulationChart';
 
 interface PopulationChartProps {
   data: PrefecturesData[] | null;
@@ -37,39 +40,41 @@ export default function Home() {
     return apiKey;
   }
 
-  const fetchPrefecturesData = async () => {
+  const fetchPrefecturesData = async (): Promise<void> => {
     try {
       const apiKey = getApiKey();
-      const response = await axios.get('https://opendata.resas-portal.go.jp/api/v1/prefectures', {
-        headers: {
-          'X-API-KEY': apiKey,
-        },
-      });
-      const prefecturesData = response.data.result;
-
-      const populationDataPromises = prefecturesData.map(async (prefecture: any) => {
-        const populationResponse = await axios.get(`https://opendata.resas-portal.go.jp/api/v1/population/composition/perYear?prefCode=${prefecture.prefCode}`, {
+      const response = await axios.get(
+        'https://opendata.resas-portal.go.jp/api/v1/prefectures',
+        {
           headers: {
             'X-API-KEY': apiKey,
           },
-        });
-        const populationData = populationResponse.data.result.data.find((item: any) => item.label === '総人口');
-        return {
-          prefCode: prefecture.prefCode,
-          prefName: prefecture.prefName,
-          year: populationData ? populationData.data : [],
-        };
-      });
-
-      const prefecturesPopulationData = await Promise.all(populationDataPromises);
-      setData(prefecturesPopulationData);
-      setLoading(false);
+        }
+      );
+  
+      if (response.status === 200) {
+        const responseData = response.data;
+        if (responseData.statusCode === '429') {
+          setError('Too many requests. Please try again later.');
+          setLoading(false);
+          console.log('Error:', 'Too many requests. Please try again later.');
+          return;
+        }
+      } else {
+        console.log('Unexpected response status:', response.status);
+        setError('An unexpected error occurred. Please try again later.');
+        setLoading(false);
+      }
     } catch (error) {
-      console.error('Error:', error);
-      setError('An error occurred while fetching data: ' + (error instanceof Error ? error.message : 'Unknown error'));
+      console.error('Error fetching prefectures data:', error);
+      setError(
+        'An error occurred while fetching data: ' +
+          (error instanceof Error ? error.message : 'Unknown error')
+      );
       setLoading(false);
     }
-  }
+  };
+  
 
   const handleCheckboxChange = (prefCode: number) => {
     if (selectedPrefectures.includes(prefCode)) {
@@ -82,17 +87,23 @@ export default function Home() {
   }
 
   useEffect(() => {
+    console.log('Calling fetchPrefecturesData...', new Date().toLocaleTimeString());
     fetchPrefecturesData();
   }, []);
-
 
   return (
     <div>
       {loading ? (
-        <div className={styles.loading1}>Loading...</div>
-      ) : error ? (
-        <p>{error}</p>
-      ) : (
+            <div className={styles.loading1}>Loading...</div>
+          ) : error ? (
+            <div className={styles.loading1}>
+              {error.includes('Too many requests.') ? (
+                <span>429 Too many requests.<br />リクエスト数が回数制限の上限を超えた為、24時間後リトライしてください。</span>
+              ) : (
+                <span>{error}</span>
+              )}
+            </div>
+          ) : (
         <div>
           <h1 className={styles.title}>Data from RESAS API</h1>
           <div className={styles.tabsBox}>
@@ -107,23 +118,50 @@ export default function Home() {
               <TabPanel>
                 <div>
                   <div className={styles.flexBox}>
-                  <PrefectureList
-                    data={data}
-                    selectedPrefectures={selectedPrefectures}
-                    onCheckboxChange={handleCheckboxChange}
-                  />
-                  <PopulationChart data={data} selectedPrefectures={selectedPrefectures} />
+                    <PrefectureList
+                      data={data}
+                      selectedPrefectures={selectedPrefectures}
+                      onCheckboxChange={handleCheckboxChange}
+                    />
+                    <PopulationChart data={data} selectedPrefectures={selectedPrefectures} />
                   </div>
                 </div>
               </TabPanel>
               <TabPanel>
-                <div>年少人口のグラフ</div>
+                <div>
+                  <div className={styles.flexBox}>
+                    <PrefectureList
+                      data={data}
+                      selectedPrefectures={selectedPrefectures}
+                      onCheckboxChange={handleCheckboxChange}
+                    />
+                    <YouthPopulationChart data={data} selectedPrefectures={selectedPrefectures} />
+                  </div>
+                </div>
               </TabPanel>
               <TabPanel>
-                <div>生産年齢人口のグラフ</div>
+                <div>
+                  <div className={styles.flexBox}>
+                    <PrefectureList
+                      data={data}
+                      selectedPrefectures={selectedPrefectures}
+                      onCheckboxChange={handleCheckboxChange}
+                    />
+                    <WorkingAgePopulationChart data={data} selectedPrefectures={selectedPrefectures} />
+                  </div>
+                </div>
               </TabPanel>
               <TabPanel>
-                <div>老年人口のグラフ</div>
+                <div>
+                  <div className={styles.flexBox}>
+                    <PrefectureList
+                      data={data}
+                      selectedPrefectures={selectedPrefectures}
+                      onCheckboxChange={handleCheckboxChange}
+                    />
+                    <ElderlyPopulationChart data={data} selectedPrefectures={selectedPrefectures} />
+                  </div>
+                </div>
               </TabPanel>
             </Tabs>
           </div>
