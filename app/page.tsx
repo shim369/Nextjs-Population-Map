@@ -94,7 +94,7 @@ export default function Home() {
         <p>{error}</p>
       ) : (
         <div>
-          <h1>Data from RESAS API</h1>
+          <h1 className={styles.title}>Data from RESAS API</h1>
           <div className={styles.tabsBox}>
             <Tabs>
               <TabList>
