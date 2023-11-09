@@ -91,14 +91,14 @@ const PopulationChart: React.FC<PopulationChartProps> = ({ data, selectedPrefect
   }
 
     if (loading) {
-      return <div>Loading...</div>;
+      return <div className={styles.loading}>Loading...</div>;
     }
 
   return (
     <div className={styles.rightBox}>
       <Line
-        width={800}
-        height={800}
+        width={500}
+        height={500}
         data={chartData} 
         options={options as any} 
       />

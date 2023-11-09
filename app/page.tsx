@@ -3,6 +3,8 @@ import React, { useEffect, useState, useRef } from 'react';
 import axios from 'axios';
 import PopulationChart from './components/PopulationChart';
 import styles from './page.module.css'
+import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
+import 'react-tabs/style/react-tabs.css';
 
 interface PopulationChartProps {
   data: PrefecturesData[] | null;
@@ -25,7 +27,6 @@ export default function Home() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string>('');
   const [selectedPrefectures, setSelectedPrefectures] = useState<number[]>([]);
-  const chartRef = useRef<HTMLCanvasElement | null>(null);
 
   const getApiKey = () => {
     const apiKey = process.env.API_KEY;
@@ -83,31 +84,56 @@ export default function Home() {
     fetchPrefecturesData();
   }, []);
 
+
   return (
     <div>
       {loading ? (
-        <p>Loading...</p>
+        <div className={styles.loading}>Loading...</div>
       ) : error ? (
         <p>{error}</p>
       ) : (
         <div>
           <h1>Data from API</h1>
-          <div className={styles.flexBox}>
-            <ul className={styles.leftBox}>
-              {data?.map((prefecture) => (
-                <li key={prefecture.prefCode}>
-                  <label>
-                    <input
-                      type="checkbox"
-                      checked={selectedPrefectures.includes(prefecture.prefCode)}
-                      onChange={() => handleCheckboxChange(prefecture.prefCode)}
-                    />
-                    {prefecture.prefName}
-                  </label>
-                </li>
-              ))}
-            </ul>
-            <PopulationChart data={data} selectedPrefectures={selectedPrefectures} />
+          <div className={styles.tabsBox}>
+            <Tabs>
+              <TabList>
+                <Tab>総人口</Tab>
+                <Tab>年少人口</Tab>
+                <Tab>生産年齢人口</Tab>
+                <Tab>老年人口</Tab>
+              </TabList>
+
+              <TabPanel>
+                <div>
+                <div className={styles.flexBox}>
+              <ul className={styles.leftBox}>
+                {data?.map((prefecture) => (
+                  <li key={prefecture.prefCode}>
+                    <label>
+                      <input
+                        type="checkbox"
+                        checked={selectedPrefectures.includes(prefecture.prefCode)}
+                        onChange={() => handleCheckboxChange(prefecture.prefCode)}
+                      />
+                      {prefecture.prefName}
+                    </label>
+                  </li>
+                ))}
+              </ul>
+              <PopulationChart data={data} selectedPrefectures={selectedPrefectures} />
+            </div>
+                </div>
+              </TabPanel>
+              <TabPanel>
+                <div>年少人口のグラフ</div>
+              </TabPanel>
+              <TabPanel>
+                <div>生産年齢人口のグラフ</div>
+              </TabPanel>
+              <TabPanel>
+                <div>老年人口のグラフ</div>
+              </TabPanel>
+            </Tabs>
           </div>
         </div>
       )}
