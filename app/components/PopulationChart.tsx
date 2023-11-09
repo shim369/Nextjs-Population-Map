@@ -71,7 +71,7 @@ const PopulationChart: React.FC<PopulationChartProps> = ({ data, selectedPrefect
     plugins: {
       title: {
         display: true,
-        text: "Population Data Chart",
+        text: "人口データグラフ",
       },
     },
     scales: {
@@ -91,14 +91,14 @@ const PopulationChart: React.FC<PopulationChartProps> = ({ data, selectedPrefect
   }
 
     if (loading) {
-      return <div className={styles.loading}>Loading...</div>;
+      return <div className={styles.loading2}>Loading...</div>;
     }
 
   return (
     <div className={styles.rightBox}>
       <Line
         width={500}
-        height={500}
+        height={400}
         data={chartData} 
         options={options as any} 
       />

@@ -89,12 +89,12 @@ export default function Home() {
   return (
     <div>
       {loading ? (
-        <div className={styles.loading}>Loading...</div>
+        <div className={styles.loading1}>Loading...</div>
       ) : error ? (
         <p>{error}</p>
       ) : (
         <div>
-          <h1>Data from API</h1>
+          <h1>Data from RESAS API</h1>
           <div className={styles.tabsBox}>
             <Tabs>
               <TabList>
