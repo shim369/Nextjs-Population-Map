@@ -1,6 +1,7 @@
 "use client"
 import React, { useEffect, useState, useRef } from 'react';
 import axios from 'axios';
+import PrefectureList from './components/PrefectureList'; 
 import PopulationChart from './components/PopulationChart';
 import styles from './page.module.css'
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
@@ -105,23 +106,14 @@ export default function Home() {
 
               <TabPanel>
                 <div>
-                <div className={styles.flexBox}>
-              <ul className={styles.leftBox}>
-                {data?.map((prefecture) => (
-                  <li key={prefecture.prefCode}>
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={selectedPrefectures.includes(prefecture.prefCode)}
-                        onChange={() => handleCheckboxChange(prefecture.prefCode)}
-                      />
-                      {prefecture.prefName}
-                    </label>
-                  </li>
-                ))}
-              </ul>
-              <PopulationChart data={data} selectedPrefectures={selectedPrefectures} />
-            </div>
+                  <div className={styles.flexBox}>
+                  <PrefectureList
+                    data={data}
+                    selectedPrefectures={selectedPrefectures}
+                    onCheckboxChange={handleCheckboxChange}
+                  />
+                  <PopulationChart data={data} selectedPrefectures={selectedPrefectures} />
+                  </div>
                 </div>
               </TabPanel>
               <TabPanel>
