@@ -1,12 +1,6 @@
 import React from 'react';
 import styles from '../page.module.css'
-import { PrefecturesData } from '../page';
-
-interface PrefectureListProps {
-  data: PrefecturesData[] | null;
-  selectedPrefectures: number[];
-  onCheckboxChange: (prefCode: number) => void;
-}
+import { PrefectureListProps } from '../../types';
 
 const PrefectureList: React.FC<PrefectureListProps> = ({
   data,
