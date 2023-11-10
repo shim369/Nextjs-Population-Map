@@ -1,24 +1,108 @@
-import React from 'react';
-import CommonChart from './CommonChart';
-import { ChartProps, PrefecturesData, PopulationData, } from '../../types';
+import React, { useEffect, useState } from 'react';
+import { Chart as ChartJS, CategoryScale, LinearScale, Title, Tooltip, Legend, LineElement, PointElement } from 'chart.js';
+import { Line } from 'react-chartjs-2';
+import styles from '../page.module.css';
 
-const PopulationChart: React.FC<ChartProps> = ({ data, selectedPrefectures }) => {
-  const title = '総人口データグラフ';
+ChartJS.register(CategoryScale, LinearScale, Title, Tooltip, Legend, LineElement, PointElement);
 
-  const prefecturesData: PrefecturesData[] = data.map((populationData: PopulationData) => {
-    return {
-      prefCode: populationData.prefCode,
-      prefName: populationData.prefName,
-      year: [populationData],
-    };
+interface PopulationData {
+  year: number;
+  value: number;
+}
+
+interface PrefectureData {
+  prefCode: number;
+  prefName: string;
+  year: PopulationData[];
+}
+
+interface PopulationChartProps {
+  data: PrefectureData[] | null;
+  selectedPrefectures: number[];
+}
+
+const PopulationChart: React.FC<PopulationChartProps> = ({ data, selectedPrefectures }) => {
+  const [chartData, setChartData] = useState({
+    labels: [] as string[],
+    datasets: [] as {
+      data: number[];
+      label: string;
+      borderColor: string;
+    }[],
   });
-  
 
-  const stringSelectedPrefectures = selectedPrefectures.map(String);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (data && data.length > 0 && selectedPrefectures.length > 0) {
+      const allYears: string[] = data[0].year.map((item) => item.year.toString());
+
+      const datasets = selectedPrefectures.map((prefectureCode) => {
+        const prefectureData = data.find((prefecture) => prefecture.prefCode === prefectureCode);
+        if (prefectureData) {
+          const populationData = prefectureData.year.map((item) => item.value);
+          const prefectureName = prefectureData.prefName;
+
+          return {
+            data: populationData,
+            label: `${prefectureName}`,
+            borderColor: `rgb(${Math.floor(Math.random() * 256)}, ${Math.floor(Math.random() * 256)}, ${Math.floor(Math.random() * 256)})`,
+          };
+        } else {
+          return {
+            data: [],
+            label: '',
+            borderColor: '',
+          };
+        }
+      });
+
+      const updatedChartData = {
+        labels: allYears,
+        datasets,
+      };
+
+      setChartData(updatedChartData);
+      setLoading(false);
+    }
+  }, [data, selectedPrefectures]);
+
+  const options = {
+    responsive: true,
+    plugins: {
+      title: {
+        display: true,
+        text: '人口データグラフ',
+      },
+    },
+    scales: {
+      x: {
+        title: {
+          display: true,
+          text: '年度',
+        },
+      },
+      y: {
+        title: {
+          display: true,
+          text: '人口',
+        },
+      },
+    },
+  };
+
+  if (loading) {
+    return <div className={styles.loading2}>都道府県を選択するとグラフが表示されます</div>;
+  }
 
   return (
-    <div>
-      <CommonChart data={prefecturesData} selectedPrefectures={stringSelectedPrefectures} title={title} />
+    <div className={styles.rightBox}>
+      <Line
+        width={500}
+        height={400}
+        data={chartData}
+        options={options as any}
+      />
     </div>
   );
 };

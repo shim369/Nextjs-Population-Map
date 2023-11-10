@@ -3,13 +3,13 @@ import React, { useEffect, useState, useRef } from 'react';
 import axios from 'axios';
 import PrefectureList from './components/PrefectureList'; 
 import PopulationChart from './components/PopulationChart';
-import YouthPopulationChart from './components/YouthPopulationChart';
-import ElderlyPopulationChart from './components/ElderlyPopulationChart';
-import WorkingAgePopulationChart from './components/WorkingAgePopulationChart';
 import styles from './page.module.css'
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import 'react-tabs/style/react-tabs.css';
-import { PopulationData, PrefecturesData } from '../types';
+import { PrefecturesData } from '../types';
+import YouthPopulationChart from './components/YouthPopulationChart';
+import ElderlyPopulationChart from './components/ElderlyPopulationChart';
+import WorkingAgePopulationChart from './components/WorkingAgePopulationChart';
 
 
 export default function Home() {
@@ -74,17 +74,6 @@ export default function Home() {
     }
   }
 
-  const getDataByLabel = (label: string): PopulationData[] => {
-  return data
-    ? data
-        .map(item => item.year.find(d => d.label === label))
-        .filter((item): item is PopulationData => item !== undefined)
-    : [];
-};
-
-  
-  
-
   const handleCheckboxChange = (prefCode: number) => {
     if (selectedPrefectures.includes(prefCode)) {
       setSelectedPrefectures((prevSelected) =>
@@ -129,25 +118,30 @@ export default function Home() {
                 <Tab>生産年齢人口</Tab>
                 <Tab>老年人口</Tab>
               </TabList>
-              <TabPanel>
-                <h2>総人口のグラフ</h2>
-                <PopulationChart data={getDataByLabel('総人口')} selectedPrefectures={selectedPrefectures} />
-              </TabPanel>
-
-              <TabPanel>
-                <h2>年少人口のグラフ</h2>
-                <YouthPopulationChart data={getDataByLabel('年少人口')} selectedPrefectures={selectedPrefectures} />
-              </TabPanel>
-
+              {data && Array.isArray(data) && (
+                <TabPanel>
+                  <h2>総人口のグラフ</h2>
+                  <PopulationChart data={data} selectedPrefectures={selectedPrefectures} />
+                </TabPanel>
+              )}
+              {/* {data && Array.isArray(data) && (
+                <TabPanel>
+                  <h2>年少人口のグラフ</h2>
+                  <YouthPopulationChart data={data[1]} selectedPrefectures={selectedPrefectures} />
+                </TabPanel>
+              )}
+              {data && Array.isArray(data) && (
               <TabPanel>
                 <h2>生産年齢人口のグラフ</h2>
-                <WorkingAgePopulationChart data={getDataByLabel('生産年齢人口')} selectedPrefectures={selectedPrefectures} />
+                  <WorkingAgePopulationChart data={data[2]} selectedPrefectures={selectedPrefectures} />
               </TabPanel>
-
+              )}
+              {data && Array.isArray(data) && (
               <TabPanel>
                 <h2>老年人口のグラフ</h2>
-                <ElderlyPopulationChart data={getDataByLabel('老年人口')} selectedPrefectures={selectedPrefectures} />
+                  <ElderlyPopulationChart data={data[3]} selectedPrefectures={selectedPrefectures} />
               </TabPanel>
+              )} */}
             </Tabs>
           </div>
           </div>
