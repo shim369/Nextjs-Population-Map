@@ -1,12 +1,12 @@
 "use client"
 import React, { useEffect, useState } from 'react';
+import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
+import { PrefecturesData } from '../types';
+import styles from './page.module.css'
+// import 'react-tabs/style/react-tabs.css';
 import axios from 'axios';
 import PrefectureList from './components/PrefectureList'; 
 import PopulationChart from './components/PopulationChart';
-import styles from './page.module.css'
-import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
-import 'react-tabs/style/react-tabs.css';
-import { PrefecturesData, PopulationData } from '../types';
 import YouthPopulationChart from './components/YouthPopulationChart';
 import ElderlyPopulationChart from './components/ElderlyPopulationChart';
 import WorkingAgePopulationChart from './components/WorkingAgePopulationChart';
@@ -119,14 +119,16 @@ export default function Home() {
       ) : error ? (
         <div className={styles.loading1}>
           {error.includes('Too many requests.') ? (
-            <span>429 Too many requests.<br />リクエスト数が回数制限の上限を超えた為、24時間後リトライしてください。</span>
+            <span>429 Too many requests.<br />リクエスト数が回数制限の上限を超えた為、後でリトライしてください。</span>
           ) : (
             <span>{error}</span>
           )}
         </div>
       ) : (
         <div>
-          <h1 className={styles.title}>Data from RESAS API</h1>
+          <header className={styles.header}>
+            <h1 className={styles.title}>Data from RESAS API</h1>
+          </header>
           <div className={styles.flexBox}>
             <PrefectureList
               data={data || []}
@@ -135,13 +137,13 @@ export default function Home() {
             />
             <div className={styles.tabsBox}>
               <Tabs>
-                <TabList>
-                  <Tab data-type="total">総人口</Tab>
-                  <Tab data-type="youth">年少人口</Tab>
-                  <Tab data-type="workingAge">生産年齢人口</Tab>
-                  <Tab data-type="elderly">老年人口</Tab>
+                <TabList className={styles.tabsUl}>
+                  <Tab data-type="total" className={styles.tabsLi}>総人口</Tab>
+                  <Tab data-type="youth" className={styles.tabsLi}>年少人口</Tab>
+                  <Tab data-type="workingAge" className={styles.tabsLi}>生産年齢人口</Tab>
+                  <Tab data-type="elderly" className={styles.tabsLi}>老年人口</Tab>
                 </TabList>
-                <TabPanel>
+                <TabPanel className={styles.tabsPanel}>
                   {data && (
                     <PopulationChart
                       data={getDataByType(data, selectedPrefectures, 'total')}
@@ -149,19 +151,28 @@ export default function Home() {
                     />
                   )}
                 </TabPanel>
-                <TabPanel>
+                <TabPanel className={styles.tabsPanel}>
                   {data && (
-                    <YouthPopulationChart data={getDataByType(data, selectedPrefectures, 'youth')} selectedPrefectures={selectedPrefectures} />
+                    <YouthPopulationChart
+                      data={getDataByType(data, selectedPrefectures, 'youth')}
+                      selectedPrefectures={selectedPrefectures}
+                    />
                   )}
                 </TabPanel>
-                <TabPanel>
+                <TabPanel className={styles.tabsPanel}>
                   {data && (
-                    <WorkingAgePopulationChart data={getDataByType(data, selectedPrefectures, 'workingAge')} selectedPrefectures={selectedPrefectures} />
+                    <WorkingAgePopulationChart
+                      data={getDataByType(data, selectedPrefectures, 'workingAge')}
+                      selectedPrefectures={selectedPrefectures}
+                    />
                   )}
                 </TabPanel>
-                <TabPanel>
+                <TabPanel className={styles.tabsPanel}>
                   {data && (
-                    <ElderlyPopulationChart data={getDataByType(data, selectedPrefectures, 'elderly')} selectedPrefectures={selectedPrefectures} />
+                    <ElderlyPopulationChart
+                      data={getDataByType(data, selectedPrefectures, 'elderly')}
+                      selectedPrefectures={selectedPrefectures}
+                    />
                   )}
                 </TabPanel>
               </Tabs>

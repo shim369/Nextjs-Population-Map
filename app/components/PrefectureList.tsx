@@ -11,13 +11,15 @@ const PrefectureList: React.FC<PrefectureListProps> = ({
     <ul className={styles.leftBox}>
       {data?.map((prefecture) => (
         <li key={prefecture.prefCode}>
-          <label>
+          <label className={styles.cbLabel}>
             <input
+              className={styles.cbInput}
               type="checkbox"
               checked={selectedPrefectures.includes(prefecture.prefCode)}
               onChange={() => onCheckboxChange(prefecture.prefCode)}
             />
-            {prefecture.prefName}
+            <span className={styles.cbSpanDum}></span>
+            <span className={styles.cbSpanText}>{prefecture.prefName}</span>
           </label>
         </li>
       ))}

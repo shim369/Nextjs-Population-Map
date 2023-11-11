@@ -1,10 +1,9 @@
 import React, { useEffect, useRef } from 'react';
-import { PrefecturesData } from '../../types';
-import styles from '../page.module.css';
 import { Chart as ChartJS, CategoryScale, LinearScale, Title, Tooltip, Legend, LineElement, PointElement } from 'chart.js';
 import { Line } from 'react-chartjs-2';
+import { PrefecturesData } from '../../types';
+import styles from '../page.module.css';
 ChartJS.register(CategoryScale, LinearScale, Title, Tooltip, Legend, LineElement, PointElement);
-
 
 interface PopulationChartProps {
   data: PrefecturesData[] | null;

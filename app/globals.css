@@ -10,6 +10,13 @@ body {
   overflow-x: hidden;
 }
 
+body {
+  background-image: url(/paper.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  font-size: 16px;
+}
+
 ul {
   list-style: none;
 }
@@ -20,5 +27,10 @@ a {
 }
 
 canvas {
-  max-height: 500px;
+  width: 100% !important;
+  margin-top: 20px;
+  height: auto !important;
+  background: #ffffff82;
+  padding: 10px;
+  box-shadow: rgba(50,50,93,.1) 0px 13px 27px -5px, rgba(0,0,0,.1) 0px 8px 16px -8px;
 }
