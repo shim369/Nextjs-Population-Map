@@ -1,26 +1,5 @@
 {
-  "root": true,
-  "parserOptions": {
-    "ecmaVersion": 2018,
-    "sourceType": "module"
-  },
-  "env": {
-    "es6": true,
-    "browser": true
-  },
-  "plugins": [
-    "simple-import-sort"
-  ],
   "extends": [
-    "next",
-    "next/core-web-vitals",
-    "eslint:recommended",
-    "plugin:prettier/recommended"
-  ],
-  "rules": {
-    "import/prefer-default-export": "off",
-    "no-console": "off",
-    "simple-import-sort/imports": "error",
-    "simple-import-sort/exports": "error"
-  }
+    "next/core-web-vitals"
+  ]
 }
