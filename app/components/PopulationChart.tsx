@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, ForwardedRef } from 'react';
 import { Chart as ChartJS, CategoryScale, LinearScale, Title, Tooltip, Legend, LineElement, PointElement } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import { PrefecturesData } from '../../types';
@@ -65,7 +65,7 @@ const PopulationChart: React.FC<PopulationChartProps> = ({ data, selectedPrefect
 
   return (
     <div className={styles.rightBox}>
-      <Line ref={chartRef} data={chartData} options={options} />
+      <Line data-testid="population-chart" ref={chartRef} data={chartData} options={options} />
     </div>
   );
 };
