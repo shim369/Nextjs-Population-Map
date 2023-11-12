@@ -52,19 +52,6 @@ export default function Home() {
       setData(prefecturesPopulationData);
       setLoading(false);
 
-      if (prefectureResponse.status === 200) {
-        const responseData = prefectureResponse.data;
-        if (responseData.statusCode === '429') {
-          setError('Too many requests. Please try again later.');
-          setLoading(false);
-          console.log('Error:', 'Too many requests. Please try again later.');
-          return;
-        }
-      } else {
-        console.log('Unexpected response status:', prefectureResponse.status);
-        setError('An unexpected error occurred. Please try again later.');
-        setLoading(false);
-      }
     } catch (error) {
       console.error('Error:', error);
       setError('An error occurred while fetching data: ' + (error instanceof Error ? error.message : 'Unknown error'));
@@ -112,21 +99,19 @@ export default function Home() {
   
 
   return (
-    <div>
+    <>
       {loading ? (
-        <div className={styles.loading1}>Loading...</div>
+        <div className={styles.loading1}><h1>Population data from RESAS API</h1></div>
       ) : error ? (
         <div className={styles.loading1}>
-          {error.includes('Too many requests.') ? (
-            <span>429 Too many requests.<br />リクエスト数が回数制限の上限を超えた為、後でリトライしてください。</span>
-          ) : (
+          {(
             <span>{error}</span>
           )}
         </div>
       ) : (
-        <div>
+        <>
           <header className={styles.header}>
-            <h1 className={styles.title}>Data from RESAS API</h1>
+            <h1 className={styles.title}>Population data from RESAS API</h1>
           </header>
           <div className={styles.flexBox}>
             <PrefectureList
@@ -177,8 +162,8 @@ export default function Home() {
               </Tabs>
             </div>
           </div>
-        </div>
+        </>
       )}
-    </div>
+    </>
   );
 }

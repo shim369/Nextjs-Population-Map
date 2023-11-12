@@ -5,7 +5,10 @@
     justify-content: center;
     align-items: center;
     text-align: center;
-    font-size: 20px;
+}
+
+.loading1 h1 {
+    font-size: 30px;
 }
 
 .loading2 {
@@ -27,9 +30,7 @@
 
 .title {
     text-align: center;
-    width: 350px;
-    margin: 0 auto;
-    font-size: 24px;
+    font-size: 20px;
 }
 
 .flexBox {
@@ -46,6 +47,7 @@
     flex-wrap: wrap;
     align-content: flex-start;
     padding: 20px 2%;
+    transition: all .3s ease;
 }
 
 .leftBox li {
@@ -109,6 +111,7 @@
 .tabsBox {
     width: 75%;
     padding: 20px 2%;
+    transition: all .3s ease;
 }
 
 .tabsUl {
@@ -143,6 +146,12 @@
 }
 
 @media (max-width: 896px) {
+    .loading1 h1 {
+        font-size: 18px;
+    }
+    .title {
+        font-size: 18px;
+    }
     .flexBox {
         flex-direction: column;
     }

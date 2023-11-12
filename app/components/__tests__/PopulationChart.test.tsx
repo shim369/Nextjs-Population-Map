@@ -372,5 +372,5 @@ describe('PopulationChart', () => {
     
         const selectedPrefectureData = screen.getByText('埼玉県');
         expect(selectedPrefectureData).toBeInTheDocument();
-        });
+    });
 });
