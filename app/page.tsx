@@ -27,6 +27,11 @@ export default function Home() {
       });
       const prefecturesData = prefectureResponse.data.result;
 
+
+      if (!prefecturesData) {
+        throw new Error('Prefectures data is undefined.');
+      }
+
       const populationDataPromises = prefecturesData.map(async (prefecture: any) => {
         const populationResponse = await axios.get(`https://opendata.resas-portal.go.jp/api/v1/population/composition/perYear?prefCode=${prefecture.prefCode}`, {
           headers: {
@@ -66,15 +71,12 @@ export default function Home() {
   const handleCheckboxChange = (prefCode: number) => {
     console.log('Selected Prefectures (before):', selectedPrefectures);
   
-    // 状態更新のコールバック関数を使用
     setSelectedPrefectures((prevSelected) => {
       const updatedSelected = prevSelected.includes(prefCode)
         ? prevSelected.filter((code) => code !== prefCode)
         : [...prevSelected, prefCode];
   
       console.log('Selected Prefectures (after):', updatedSelected);
-  
-      // 状態が更新された後に依存する他のアクションをここで実行
   
       return updatedSelected;
     });
