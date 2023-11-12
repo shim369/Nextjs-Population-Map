@@ -3,13 +3,12 @@ import React, { useEffect, useState } from 'react';
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import { PrefecturesData } from '../types';
 import styles from './page.module.css'
-// import 'react-tabs/style/react-tabs.css';
 import axios from 'axios';
-import PrefectureList from './components/PrefectureList'; 
-import PopulationChart from './components/PopulationChart';
-import YouthPopulationChart from './components/YouthPopulationChart';
-import ElderlyPopulationChart from './components/ElderlyPopulationChart';
-import WorkingAgePopulationChart from './components/WorkingAgePopulationChart';
+import { PrefectureList } from './components/PrefectureList'; 
+import { PopulationChart } from './components/PopulationChart';
+import { YouthPopulationChart } from './components/YouthPopulationChart';
+import { ElderlyPopulationChart } from './components/ElderlyPopulationChart';
+import { WorkingAgePopulationChart } from './components/WorkingAgePopulationChart';
 
 export default function Home() {
   const [data, setData] = useState<PrefecturesData[] | null>(null);

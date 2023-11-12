@@ -10,7 +10,7 @@ interface ElderlyPopulationChartProps {
   selectedPrefectures: number[];
 }
 
-const ElderlyPopulationChart: React.FC<ElderlyPopulationChartProps> = ({ data, selectedPrefectures }) => {
+export const ElderlyPopulationChart: React.FC<ElderlyPopulationChartProps> = ({ data, selectedPrefectures }) => {
   const chartRef = useRef<any>(null);
 
   const chartData = {
@@ -68,4 +68,3 @@ const ElderlyPopulationChart: React.FC<ElderlyPopulationChartProps> = ({ data, s
   );
 };
 
-export default ElderlyPopulationChart;

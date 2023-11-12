@@ -10,7 +10,7 @@ interface WorkingAgePopulationChartProps {
   selectedPrefectures: number[];
 }
 
-const WorkingAgePopulationChart: React.FC<WorkingAgePopulationChartProps> = ({ data, selectedPrefectures }) => {
+export const WorkingAgePopulationChart: React.FC<WorkingAgePopulationChartProps> = ({ data, selectedPrefectures }) => {
   const chartRef = useRef<any>(null);
 
   const chartData = {
@@ -67,5 +67,3 @@ const WorkingAgePopulationChart: React.FC<WorkingAgePopulationChartProps> = ({ d
     </div>
   );
 };
-
-export default WorkingAgePopulationChart;

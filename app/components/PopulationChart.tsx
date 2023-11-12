@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, ForwardedRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Chart as ChartJS, CategoryScale, LinearScale, Title, Tooltip, Legend, LineElement, PointElement } from 'chart.js';
 import { Line } from 'react-chartjs-2';
 import { PrefecturesData } from '../../types';
@@ -10,7 +10,7 @@ interface PopulationChartProps {
   selectedPrefectures: number[];
 }
 
-const PopulationChart: React.FC<PopulationChartProps> = ({ data, selectedPrefectures }) => {
+export const PopulationChart: React.FC<PopulationChartProps> = ({ data, selectedPrefectures }) => {
   const chartRef = useRef<any>(null);
 
   // チャートデータの作成
@@ -69,5 +69,3 @@ const PopulationChart: React.FC<PopulationChartProps> = ({ data, selectedPrefect
     </div>
   );
 };
-
-export default PopulationChart;

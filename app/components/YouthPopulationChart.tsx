@@ -10,7 +10,7 @@ interface YouthPopulationChartProps {
   selectedPrefectures: number[];
 }
 
-const YouthPopulationChart: React.FC<YouthPopulationChartProps> = ({ data, selectedPrefectures }) => {
+export const YouthPopulationChart: React.FC<YouthPopulationChartProps> = ({ data, selectedPrefectures }) => {
   const chartRef = useRef<any>(null);
 
   const chartData = {
@@ -66,5 +66,3 @@ const YouthPopulationChart: React.FC<YouthPopulationChartProps> = ({ data, selec
     </div>
   );
 };
-
-export default YouthPopulationChart;

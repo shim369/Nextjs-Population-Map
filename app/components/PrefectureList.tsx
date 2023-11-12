@@ -2,7 +2,7 @@ import React from 'react';
 import styles from '../page.module.css'
 import { PrefectureListProps } from '../../types';
 
-const PrefectureList: React.FC<PrefectureListProps> = ({
+export const PrefectureList: React.FC<PrefectureListProps> = ({
   data,
   selectedPrefectures,
   onCheckboxChange,
@@ -26,5 +26,3 @@ const PrefectureList: React.FC<PrefectureListProps> = ({
     </ul>
   );
 };
-
-export default PrefectureList;
