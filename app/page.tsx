@@ -92,70 +92,68 @@ export default function Home() {
 
   return (
     <>
-      {loading ? (
-        <div className={styles.loading1}><h1>Population data from RESAS API</h1></div>
-      ) : error ? (
-        <div className={styles.loading1}>
-          {(
-            <span>{error}</span>
-          )}
-        </div>
-      ) : (
-        <>
-          <header className={styles.header}>
-            <h1 className={styles.title}>Population data from RESAS API</h1>
-          </header>
-          <div className={styles.flexBox}>
-            <PrefectureList
-              data={data || []}
-              selectedPrefectures={selectedPrefectures} 
-              onCheckboxChange={handleCheckboxChange}
-            />
-            <div className={styles.tabsBox}>
-              <Tabs>
-                <TabList className={styles.tabsUl}>
-                  <Tab data-type="total" className={styles.tabsLi}>総人口</Tab>
-                  <Tab data-type="youth" className={styles.tabsLi}>年少人口</Tab>
-                  <Tab data-type="workingAge" className={styles.tabsLi}>生産年齢人口</Tab>
-                  <Tab data-type="elderly" className={styles.tabsLi}>老年人口</Tab>
-                </TabList>
-                <TabPanel className={styles.tabsPanel}>
-                  {data && (
-                    <PopulationChart
-                      data={getDataByType(data, selectedPrefectures, 'total')}
-                      selectedPrefectures={selectedPrefectures}
-                    />
-                  )}
-                </TabPanel>
-                <TabPanel className={styles.tabsPanel}>
-                  {data && (
-                    <YouthPopulationChart
-                      data={getDataByType(data, selectedPrefectures, 'youth')}
-                      selectedPrefectures={selectedPrefectures}
-                    />
-                  )}
-                </TabPanel>
-                <TabPanel className={styles.tabsPanel}>
-                  {data && (
-                    <WorkingAgePopulationChart
-                      data={getDataByType(data, selectedPrefectures, 'workingAge')}
-                      selectedPrefectures={selectedPrefectures}
-                    />
-                  )}
-                </TabPanel>
-                <TabPanel className={styles.tabsPanel}>
-                  {data && (
-                    <ElderlyPopulationChart
-                      data={getDataByType(data, selectedPrefectures, 'elderly')}
-                      selectedPrefectures={selectedPrefectures}
-                    />
-                  )}
-                </TabPanel>
-              </Tabs>
-            </div>
+      <header className={styles.header}>
+        <h1 className={styles.title}>Population data from RESAS API</h1>
+      </header>
+      <div className={styles.flexBox}>
+        {loading ? (
+          <div className={styles.loading1}>Loading</div>
+        ) : error ? (
+          <div className={styles.loading1}>
+            {(
+              <span>{error}</span>
+            )}
           </div>
-        </>
-      )}
+        ) : (
+        <PrefectureList
+          data={data || []}
+          selectedPrefectures={selectedPrefectures} 
+          onCheckboxChange={handleCheckboxChange}
+        />
+        )}
+        <div className={styles.tabsBox}>
+          <Tabs>
+            <TabList className={styles.tabsUl}>
+              <Tab data-type="total" className={styles.tabsLi}>総人口</Tab>
+              <Tab data-type="youth" className={styles.tabsLi}>年少人口</Tab>
+              <Tab data-type="workingAge" className={styles.tabsLi}>生産年齢人口</Tab>
+              <Tab data-type="elderly" className={styles.tabsLi}>老年人口</Tab>
+            </TabList>
+            <TabPanel className={styles.tabsPanel}>
+              {data && (
+                <PopulationChart
+                  data={getDataByType(data, selectedPrefectures, 'total')}
+                  selectedPrefectures={selectedPrefectures}
+                />
+              )}
+            </TabPanel>
+            <TabPanel className={styles.tabsPanel}>
+              {data && (
+                <YouthPopulationChart
+                  data={getDataByType(data, selectedPrefectures, 'youth')}
+                  selectedPrefectures={selectedPrefectures}
+                />
+              )}
+            </TabPanel>
+            <TabPanel className={styles.tabsPanel}>
+              {data && (
+                <WorkingAgePopulationChart
+                  data={getDataByType(data, selectedPrefectures, 'workingAge')}
+                  selectedPrefectures={selectedPrefectures}
+                />
+              )}
+            </TabPanel>
+            <TabPanel className={styles.tabsPanel}>
+              {data && (
+                <ElderlyPopulationChart
+                  data={getDataByType(data, selectedPrefectures, 'elderly')}
+                  selectedPrefectures={selectedPrefectures}
+                />
+              )}
+            </TabPanel>
+          </Tabs>
+        </div>
+      </div>
     </>
   );
 }
