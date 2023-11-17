@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import { PrefecturesData } from '../types';
 import styles from './page.module.css'
-import axios from 'axios';
+import api from './api';
 import { PrefectureList } from './components/PrefectureList'; 
 import { PopulationChart } from './components/PopulationChart';
 import { YouthPopulationChart } from './components/YouthPopulationChart';
@@ -19,12 +19,7 @@ export default function Home() {
 
   const fetchPrefecturesData = async () => {
     try {
-      const apiKey = process.env.API_KEY;
-      const prefectureResponse = await axios.get('https://opendata.resas-portal.go.jp/api/v1/prefectures', {
-        headers: {
-          'X-API-KEY': apiKey,
-        },
-      });
+      const prefectureResponse = await api.get<{ result: PrefecturesData[] }>('/prefectures');
       const prefecturesData = prefectureResponse.data.result;
 
 
@@ -33,12 +28,7 @@ export default function Home() {
       }
 
       const populationDataPromises = prefecturesData.map(async (prefecture: any) => {
-        const populationResponse = await axios.get(`https://opendata.resas-portal.go.jp/api/v1/population/composition/perYear?prefCode=${prefecture.prefCode}`, {
-          headers: {
-            'X-API-KEY': apiKey,
-          },
-        });
-      
+        const populationResponse = await api.get(`/population/composition/perYear?prefCode=${prefecture.prefCode}`);
         const populationData = populationResponse.data.result.data;
       
         return {
