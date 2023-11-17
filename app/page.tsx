@@ -126,7 +126,9 @@ export default function Home() {
                   selectedPrefectures={selectedPrefectures}
                 />
               ) : (
-                <div className={styles.loading1}>Error loading population data</div>
+                <div className={styles.loading1}>
+                  <span>{error}</span>
+                </div>
               )}
             </TabPanel>
             <TabPanel className={styles.tabsPanel}>
@@ -136,7 +138,9 @@ export default function Home() {
                   selectedPrefectures={selectedPrefectures}
                 />
                 ) : (
-                  <div className={styles.loading1}>Error loading Youth population data</div>
+                  <div className={styles.loading1}>
+                    <span>{error}</span>
+                  </div>
                 )}
             </TabPanel>
             <TabPanel className={styles.tabsPanel}>
@@ -146,7 +150,9 @@ export default function Home() {
                   selectedPrefectures={selectedPrefectures}
                 />
                 ) : (
-                  <div className={styles.loading1}>Error loading WorkingAge population data</div>
+                  <div className={styles.loading1}>
+                    <span>{error}</span>
+                  </div>
                 )}
             </TabPanel>
             <TabPanel className={styles.tabsPanel}>
@@ -156,7 +162,9 @@ export default function Home() {
                   selectedPrefectures={selectedPrefectures}
                 />
                 ) : (
-                  <div className={styles.loading1}>Error loading Elderly population data</div>
+                  <div className={styles.loading1}>
+                    <span>{error}</span>
+                  </div>
                 )}
             </TabPanel>
           </Tabs>
