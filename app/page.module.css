@@ -159,7 +159,7 @@
     .leftBox {
         width: 100%;
         max-width: 100%;
-        padding-left: 8%;
+        padding-left: 6%;
     }
     .leftBox li {
         width: calc(100%/4);
