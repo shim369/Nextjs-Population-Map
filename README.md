@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
 
+## Environment Configuration
+This project uses environment variables for configuration. Create a .env file in the root of your project and add the following variables:
+
+env
+API_KEY=Your_RESAS_Api_Key
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
