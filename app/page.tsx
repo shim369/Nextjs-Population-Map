@@ -4,11 +4,8 @@ import { Tab, Tabs, TabList, TabPanel } from 'react-tabs';
 import { PrefecturesData } from '../types';
 import styles from './page.module.css'
 import api from './api';
-import { PrefectureList } from './components/PrefectureList'; 
-import { PopulationChart } from './components/PopulationChart';
-import { YouthPopulationChart } from './components/YouthPopulationChart';
-import { ElderlyPopulationChart } from './components/ElderlyPopulationChart';
-import { WorkingAgePopulationChart } from './components/WorkingAgePopulationChart';
+import { PrefectureList } from './components/PrefectureList';
+import CombinedPopulationChart from './components/CombinedPopulationChart';
 
 export default function Home() {
   const [data, setData] = useState<PrefecturesData[] | null>(null);
@@ -122,9 +119,10 @@ export default function Home() {
             </TabList>
             <TabPanel className={styles.tabsPanel}>
               {data ? (
-                <PopulationChart
-                  data={getDataByType(data, selectedPrefectures, 'total')}
+                <CombinedPopulationChart
+                  data={getDataByType(data, selectedPrefectures, 'population')}
                   selectedPrefectures={selectedPrefectures}
+                  chartType="population"
                 />
               ) : (
                 <div className={styles.loading1}>
@@ -133,40 +131,43 @@ export default function Home() {
               )}
             </TabPanel>
             <TabPanel className={styles.tabsPanel}>
-                {data ? (
-                <YouthPopulationChart
+              {data ? (
+                <CombinedPopulationChart
                   data={getDataByType(data, selectedPrefectures, 'youth')}
                   selectedPrefectures={selectedPrefectures}
+                  chartType="youth"
                 />
-                ) : (
-                  <div className={styles.loading1}>
-                    <span>{error}</span>
-                  </div>
-                )}
+              ) : (
+                <div className={styles.loading1}>
+                  <span>{error}</span>
+                </div>
+              )}
             </TabPanel>
             <TabPanel className={styles.tabsPanel}>
-                {data ? (
-                <WorkingAgePopulationChart
+              {data ? (
+                <CombinedPopulationChart
                   data={getDataByType(data, selectedPrefectures, 'workingAge')}
                   selectedPrefectures={selectedPrefectures}
+                  chartType="workingAge"
                 />
-                ) : (
-                  <div className={styles.loading1}>
-                    <span>{error}</span>
-                  </div>
-                )}
+              ) : (
+                <div className={styles.loading1}>
+                  <span>{error}</span>
+                </div>
+              )}
             </TabPanel>
             <TabPanel className={styles.tabsPanel}>
-                {data ? (
-                <ElderlyPopulationChart
+              {data ? (
+                <CombinedPopulationChart
                   data={getDataByType(data, selectedPrefectures, 'elderly')}
                   selectedPrefectures={selectedPrefectures}
+                  chartType="elderly"
                 />
-                ) : (
-                  <div className={styles.loading1}>
-                    <span>{error}</span>
-                  </div>
-                )}
+              ) : (
+                <div className={styles.loading1}>
+                  <span>{error}</span>
+                </div>
+              )}
             </TabPanel>
           </Tabs>
         </div>
