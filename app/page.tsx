@@ -86,8 +86,6 @@ export default function Home() {
       }
     });
   
-    console.log('Selected Data:', selectedData);
-  
     return selectedData;
   };
   
