@@ -23,6 +23,7 @@ export const PrefectureList: React.FC<PrefectureListProps> = ({
               type="checkbox"
               checked={selectedPrefectures.includes(prefecture.prefCode)}
               onChange={() => onCheckboxChange(prefecture.prefCode)}
+              name={prefecture.prefName}
             />
             <span className={styles.cbSpanDum}></span>
             <span className={styles.cbSpanText}>{prefecture.prefName}</span>
