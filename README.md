@@ -23,7 +23,6 @@ This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-opti
 ## Environment Configuration
 This project uses environment variables for configuration. Create a .env file in the root of your project and add the following variables:
 
-env
 API_KEY=Your_RESAS_Api_Key
 
 ## Learn More
