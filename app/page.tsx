@@ -45,7 +45,7 @@ export default function Home() {
       
       const prefecturesPopulationData = await Promise.all(populationDataPromises);
       
-      console.log('Prefectures data:', prefecturesPopulationData);
+      // console.log('Prefectures data:', prefecturesPopulationData);
       setData(prefecturesPopulationData);
       setLoading(false);
 
@@ -61,14 +61,14 @@ export default function Home() {
   }, []);
 
   const handleCheckboxChange = (prefCode: number) => {
-    console.log('Selected Prefectures (before):', selectedPrefectures);
+    // console.log('Selected Prefectures (before):', selectedPrefectures);
   
     setSelectedPrefectures((prevSelected) => {
       const updatedSelected = prevSelected.includes(prefCode)
         ? prevSelected.filter((code) => code !== prefCode)
         : [...prevSelected, prefCode];
   
-      console.log('Selected Prefectures (after):', updatedSelected);
+      // console.log('Selected Prefectures (after):', updatedSelected);
   
       return updatedSelected;
     });
