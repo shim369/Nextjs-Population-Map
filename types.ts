@@ -1,9 +1,3 @@
-export interface PrefectureListProps {
-  data: PrefecturesData[];
-  selectedPrefectures: number[];
-  onCheckboxChange: (prefCode: number) => void;
-}
-
 export interface PopulationData {
   year: number;
   value: number;
