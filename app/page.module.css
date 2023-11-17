@@ -75,7 +75,7 @@
     display: block;
     width: 15px;
     height: 15px;
-    border: solid 2px #888;
+    border: solid 1px #888;
     background: #fff;
     border-radius: 2px;
 }
@@ -87,13 +87,13 @@
 }
 
 .cbLabel:hover > .cbSpanDum {
-    border: solid 2px #333;
-    background: #9cf1e2 30%;
+    border: solid 1px #333;
+    background: #9cf1e13a;
 }
 
 .cbInput:checked + .cbSpanDum {
-    border: solid 2px #333;
-    background: #9cf1e2 30%;
+    border: solid 1px #333;
+    background: #9cf1e2;
 }
 
 .cbInput:checked + .cbSpanDum::before {
