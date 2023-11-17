@@ -110,6 +110,7 @@
 
 .tabsBox {
     width: 75%;
+    min-width: 1070px;
     padding: 20px 2%;
     transition: all .3s ease;
 }
@@ -165,6 +166,7 @@
     }
     .tabsBox {
         width: 100%;
+        min-width: 100%;
     }
     .tabsUl {
         flex-wrap: wrap;
