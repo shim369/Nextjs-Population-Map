@@ -27,18 +27,19 @@ export default function Home() {
         throw new Error('Prefectures data is undefined.');
       }
 
-      const populationDataPromises = prefecturesData.map(async (prefecture: any) => {
+      const populationDataPromises = prefecturesData.map(async (prefecture) => {
         const populationResponse = await api.get(`/population/composition/perYear?prefCode=${prefecture.prefCode}`);
         const populationData = populationResponse.data.result.data;
+        // console.log('Population Response:', populationResponse.data.result.data);
       
         return {
           prefCode: prefecture.prefCode,
           prefName: prefecture.prefName,
           populationData: {
-            total: populationData.find((item: any) => item.label === '総人口')?.data.map((entry: any) => ({ year: entry.year, value: entry.value })) || [],
-            youth: populationData.find((item: any) => item.label === '年少人口')?.data.map((entry: any) => ({ year: entry.year, value: entry.value })) || [],
-            workingAge: populationData.find((item: any) => item.label === '生産年齢人口')?.data.map((entry: any) => ({ year: entry.year, value: entry.value })) || [],
-            elderly: populationData.find((item: any) => item.label === '老年人口')?.data.map((entry: any) => ({ year: entry.year, value: entry.value })) || [],
+            total: populationData.find((item: { label: string; }) => item.label === '総人口')?.data.map((entry: { year: number; value: number; }) => ({ year: entry.year, value: entry.value })) || [],
+            youth: populationData.find((item: { label: string; }) => item.label === '年少人口')?.data.map((entry: { year: number; value: number; }) => ({ year: entry.year, value: entry.value })) || [],
+            workingAge: populationData.find((item: { label: string; }) => item.label === '生産年齢人口')?.data.map((entry: { year: number; value: number; }) => ({ year: entry.year, value: entry.value })) || [],
+            elderly: populationData.find((item: { label: string; }) => item.label === '老年人口')?.data.map((entry: { year: number; value: number; }) => ({ year: entry.year, value: entry.value })) || [],
           },
         } as PrefecturesData;
       });

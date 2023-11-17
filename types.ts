@@ -1,8 +1,6 @@
 export interface PopulationData {
   year: number;
   value: number;
-  prefCode: number;
-  prefName: string; 
 }
 
 export interface PrefecturesData {
