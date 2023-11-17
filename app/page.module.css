@@ -88,12 +88,12 @@
 
 .cbLabel:hover > .cbSpanDum {
     border: solid 2px #333;
-    background: yellow 30%;
+    background: #9cf1e2 30%;
 }
 
 .cbInput:checked + .cbSpanDum {
     border: solid 2px #333;
-    background: yellow 30%;
+    background: #9cf1e2 30%;
 }
 
 .cbInput:checked + .cbSpanDum::before {
