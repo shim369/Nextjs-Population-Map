@@ -34,3 +34,9 @@ canvas {
   padding: 10px;
   box-shadow: rgba(50,50,93,.1) 0px 13px 27px -5px, rgba(0,0,0,.1) 0px 8px 16px -8px;
 }
+
+@media (max-width: 896px) {
+  body {
+    background-size: auto;
+  }
+}

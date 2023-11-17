@@ -147,6 +147,9 @@
 }
 
 @media (max-width: 896px) {
+    .loading1 {
+        min-height: 200px;
+    }
     .loading1 h1 {
         font-size: 18px;
     }
