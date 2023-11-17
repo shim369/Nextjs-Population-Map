@@ -96,7 +96,7 @@ export default function Home() {
         <h1 className={styles.title}>Population data from RESAS API</h1>
       </header>
       <div className={styles.flexBox}>
-        {/* {loading ? (
+        {loading ? (
           <div className={styles.loading1}>Loading</div>
         ) : error ? (
           <div className={styles.loading1}>
@@ -104,13 +104,13 @@ export default function Home() {
               <span>{error}</span>
             )}
           </div>
-        ) : ( */}
+        ) : (
         <PrefectureList
           data={data || []}
           selectedPrefectures={selectedPrefectures} 
           onCheckboxChange={handleCheckboxChange}
         />
-        {/* )} */}
+        )}
         <div className={styles.tabsBox}>
           <Tabs data-testid="tabsBox">
             <TabList className={styles.tabsUl}>

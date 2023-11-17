@@ -6,7 +6,7 @@ import Home from "./page"
 test("Home page renders correctly", async () => {
     render(<Home />);
     expect(screen.getByText("Population data from RESAS API")).toBeDefined();
-    expect(screen.getByTestId("PrefectureList")).toBeDefined();
+    expect(screen.getByText("Loading")).toBeDefined();
     expect(screen.getByTestId("tabsBox")).toBeDefined();
     expect(screen.getByText("総人口")).toBeDefined();
     expect(screen.getByText("年少人口")).toBeDefined();
