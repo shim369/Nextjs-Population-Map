@@ -120,36 +120,44 @@ export default function Home() {
               <Tab data-type="elderly" className={styles.tabsLi}>老年人口</Tab>
             </TabList>
             <TabPanel className={styles.tabsPanel}>
-              {data && (
+              {data ? (
                 <PopulationChart
                   data={getDataByType(data, selectedPrefectures, 'total')}
                   selectedPrefectures={selectedPrefectures}
                 />
+              ) : (
+                <div className={styles.loading1}>Error loading population data</div>
               )}
             </TabPanel>
             <TabPanel className={styles.tabsPanel}>
-              {data && (
+                {data ? (
                 <YouthPopulationChart
                   data={getDataByType(data, selectedPrefectures, 'youth')}
                   selectedPrefectures={selectedPrefectures}
                 />
-              )}
+                ) : (
+                  <div className={styles.loading1}>Error loading Youth population data</div>
+                )}
             </TabPanel>
             <TabPanel className={styles.tabsPanel}>
-              {data && (
+                {data ? (
                 <WorkingAgePopulationChart
                   data={getDataByType(data, selectedPrefectures, 'workingAge')}
                   selectedPrefectures={selectedPrefectures}
                 />
-              )}
+                ) : (
+                  <div className={styles.loading1}>Error loading WorkingAge population data</div>
+                )}
             </TabPanel>
             <TabPanel className={styles.tabsPanel}>
-              {data && (
+                {data ? (
                 <ElderlyPopulationChart
                   data={getDataByType(data, selectedPrefectures, 'elderly')}
                   selectedPrefectures={selectedPrefectures}
                 />
-              )}
+                ) : (
+                  <div className={styles.loading1}>Error loading Elderly population data</div>
+                )}
             </TabPanel>
           </Tabs>
         </div>
