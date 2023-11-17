@@ -65,7 +65,7 @@ export const PopulationChart: React.FC<PopulationChartProps> = ({ data, selected
 
   return (
     <div className={styles.rightBox}>
-      <Line data-testid="population-chart" ref={chartRef} data={chartData} options={options} />
+      <Line ref={chartRef} data={chartData} options={options} />
     </div>
   );
 };

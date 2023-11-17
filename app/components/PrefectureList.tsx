@@ -8,7 +8,7 @@ export const PrefectureList: React.FC<PrefectureListProps> = ({
   onCheckboxChange,
 }) => {
   return (
-    <ul className={styles.leftBox}>
+    <ul className={styles.leftBox} data-testid="PrefectureList">
       {data?.map((prefecture) => (
         <li key={prefecture.prefCode}>
           <label className={styles.cbLabel}>

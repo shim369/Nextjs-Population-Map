@@ -54,6 +54,8 @@ export default function Home() {
       });
       
       const prefecturesPopulationData = await Promise.all(populationDataPromises);
+      
+      console.log('Prefectures data:', prefecturesPopulationData);
       setData(prefecturesPopulationData);
       setLoading(false);
 
