@@ -12,4 +12,5 @@ test("Home page renders correctly", async () => {
     expect(screen.getByText("年少人口")).toBeDefined();
     expect(screen.getByText("生産年齢人口")).toBeDefined();
     expect(screen.getByText("老年人口")).toBeDefined();
+    expect(screen.getByTestId("line")).toBeDefined();
 })

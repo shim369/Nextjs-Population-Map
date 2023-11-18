@@ -91,7 +91,7 @@ const CombinedPopulationChart: React.FC<CombinedPopulationChartProps> = ({ data,
 
   return (
     <div className={styles.rightBox}>
-      <Line ref={chartRef} data={chartData} options={options} />
+      <Line data-testid="line" ref={chartRef} data={chartData} options={options} />
     </div>
   );
 };
