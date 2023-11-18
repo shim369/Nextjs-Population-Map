@@ -120,9 +120,9 @@ export default function Home() {
             <TabPanel className={styles.tabsPanel}>
               {data ? (
                 <CombinedPopulationChart
-                  data={getDataByType(data, selectedPrefectures, 'population')}
+                  data={getDataByType(data, selectedPrefectures, 'total')}
                   selectedPrefectures={selectedPrefectures}
-                  chartType="population"
+                  chartType="total"
                 />
               ) : (
                 <div className={styles.loading1}>

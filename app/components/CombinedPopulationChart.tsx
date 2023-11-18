@@ -8,7 +8,7 @@ ChartJS.register(CategoryScale, LinearScale, Title, Tooltip, Legend, LineElement
 interface CombinedPopulationChartProps {
   data: PrefecturesData[] | null;
   selectedPrefectures: number[];
-  chartType: 'population' | 'elderly' | 'workingAge' | 'youth';
+  chartType: 'total' | 'elderly' | 'workingAge' | 'youth';
 }
 
 const CombinedPopulationChart: React.FC<CombinedPopulationChartProps> = ({ data, selectedPrefectures, chartType }) => {
@@ -20,7 +20,7 @@ const CombinedPopulationChart: React.FC<CombinedPopulationChartProps> = ({ data,
   };
   let chartTitle = '';
   
-  const generateChartData = (data: PrefecturesData[], selectedPrefectures: number[], chartType: 'population' | 'elderly' | 'workingAge' | 'youth', populationType: 'total' | 'elderly' | 'workingAge' | 'youth', title: string): any => {
+  const generateChartData = (data: PrefecturesData[], selectedPrefectures: number[], chartType: 'total' | 'elderly' | 'workingAge' | 'youth', populationType: 'total' | 'elderly' | 'workingAge' | 'youth', title: string): any => {
     return {
       labels: data ? data[0]?.populationData[populationType].map((entry: PopulationData) => entry.year.toString()) || [] : [],
       datasets: selectedPrefectures.map((prefCode) => {
@@ -41,7 +41,7 @@ const CombinedPopulationChart: React.FC<CombinedPopulationChartProps> = ({ data,
 
   // chartType に基づいてデータとタイトルを設定
   switch (chartType) {
-    case 'population':
+    case 'total':
       chartData = generateChartData(data!, selectedPrefectures, chartType, 'total', '総人口データグラフ');
       break;
     case 'elderly':
