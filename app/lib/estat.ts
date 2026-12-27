@@ -54,7 +54,7 @@ export const parseEstatResponse = (json: EstatResponse | EstatResponse[]): Prefe
 
   const tabObj = findObj((ns) => ns.includes('実数'));
   const ageObj = findObj((ns) => ns.some((n) => n.includes('65歳以上')));
-  const areaObj = findObj((ns) => ns.some((n) => n.includes('北海道')));
+  const areaObj = findObj((ns) => ns.some((n) => PREFECTURES.some((p) => p.name === n)));
   const timeObj = findObj((ns) => ns.some((n) => /^\d{4}年$/.test(n)));
   if (!ageObj || !areaObj || !timeObj) throw new Error('e-Stat の表の形が想定と違います');
 
