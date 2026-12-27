@@ -12,8 +12,8 @@
     "coverage": "vitest run --coverage"
   },
   "dependencies": {
+    "@react-three/fiber": "^8.17.10",
     "@types/chart.js": "^2.9.40",
-    "axios": "^1.6.0",
     "chart.js": "^4.4.0",
     "date-fns": "^2.30.0",
     "eslint-plugin-prettier": "^5.0.1",
@@ -21,7 +21,7 @@
     "react": "^18",
     "react-chartjs-2": "^5.2.0",
     "react-dom": "^18",
-    "react-tabs": "^6.0.2"
+    "three": "^0.170.0"
   },
   "devDependencies": {
     "@testing-library/react": "^14.1.0",
@@ -30,11 +30,11 @@
     "@types/react": "^18",
     "@types/react-chartjs-2": "^2.5.7",
     "@types/react-dom": "^18",
+    "@types/three": "^0.170.0",
     "@typescript-eslint/eslint-plugin": "^6.10.0",
     "@vitejs/plugin-react": "^4.1.1",
     "@vitejs/plugin-react-swc": "^3.4.1",
     "@vitest/ui": "^0.34.6",
-    "axios-mock-adapter": "^1.22.0",
     "eslint": "^8",
     "eslint-config-next": "14.0.1",
     "eslint-config-prettier": "^9.0.0",
