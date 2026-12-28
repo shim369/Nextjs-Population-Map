@@ -30,6 +30,7 @@ export default function Explorer({ data, source, error }: ExplorerProps) {
   const available = useMemo(() => data.map((d) => d.prefCode), [data]);
   const [selected, setSelected] = useState<number[]>(() => DEFAULT_SELECTION.filter((c) => available.includes(c)));
   const [progress, setProgress] = useState(0);
+  const [drawerOpen, setDrawerOpen] = useState(false);
   const progressRef = useRef(0);
   const scrollyRef = useRef<HTMLDivElement>(null);
   const labelRefs = useRef<Record<number, HTMLDivElement | null>>({});
@@ -169,16 +170,42 @@ export default function Explorer({ data, source, error }: ExplorerProps) {
 
           <YearScrubber range={range} year={year} onJump={jumpToYear} />
 
-          <PrefecturePicker
-            available={available}
-            selected={selected}
-            onToggle={toggle}
-            onClear={() => setSelected([])}
-          />
-
-          <div id="compare" className={styles.chartWrap}>
-            <ChartCard data={data} selected={selected} year={year} />
+          {/* 地図を隠さないよう、選択は必要なときだけ開く */}
+          <div className={styles.dock}>
+            <button
+              type="button"
+              className={styles.dockButton}
+              onClick={() => setDrawerOpen((v) => !v)}
+              aria-expanded={drawerOpen}
+            >
+              都道府県を選ぶ<span>{selected.length}</span>
+            </button>
+            <ul className={styles.dockList}>
+              {selected.map((code) => {
+                const d = data.find((x) => x.prefCode === code);
+                if (!d) return null;
+                return (
+                  <li key={code} style={{ '--c': colorFor(selected, code) } as React.CSSProperties}>
+                    {d.prefName}
+                  </li>
+                );
+              })}
+            </ul>
+            <a className={styles.dockLink} href="#compare">
+              グラフで比べる ↓
+            </a>
           </div>
+
+          {drawerOpen && (
+            <PrefecturePicker
+              variant="drawer"
+              available={available}
+              selected={selected}
+              onToggle={toggle}
+              onClear={() => setSelected([])}
+              onClose={() => setDrawerOpen(false)}
+            />
+          )}
 
           {source === 'sample' && (
             <p className={styles.sampleBadge} role="status">
@@ -187,6 +214,24 @@ export default function Explorer({ data, source, error }: ExplorerProps) {
           )}
         </div>
       </div>
+
+      <section id="compare" className={styles.compare} aria-labelledby="compare-title">
+        <h2 id="compare-title" className={styles.compareTitle}>
+          選んだ都道府県を比べる
+        </h2>
+        <p className={styles.compareLead}>
+          {range[0]}年から{range[1]}年までの推移です。ここで選び直すと、上の3D地図の色も変わります。
+        </p>
+        <div className={styles.compareGrid}>
+          <PrefecturePicker
+            available={available}
+            selected={selected}
+            onToggle={toggle}
+            onClear={() => setSelected([])}
+          />
+          <ChartCard data={data} selected={selected} year={range[1]} />
+        </div>
+      </section>
 
       <footer id="about" className={styles.footer}>
         <h2>データについて</h2>

@@ -1,7 +1,7 @@
 /* ---------- スクロールの舞台 ---------- */
 .scrolly {
   position: relative;
-  height: 520vh;
+  height: 420vh;
 }
 
 .stage {
@@ -254,19 +254,103 @@
   -webkit-backdrop-filter: blur(16px);
 }
 
-/* ---------- 都道府県の選択 ---------- */
-.picker {
+/* ---------- 地図の上の小さな操作部 ---------- */
+.dock {
   position: absolute;
   left: 48px;
-  top: 330px;
-  width: 324px;
-  max-height: calc(100% - 360px);
+  bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  max-width: calc(100% - 300px);
+}
+
+.dockButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(12, 20, 48, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  font-size: 13px;
+}
+
+.dockButton span {
+  min-width: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #04060d;
+  font-size: 11px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.dockList {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.dockList li::before {
+  content: '';
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: 0 0 8px var(--c);
+}
+
+.dockLink {
+  font-size: 12px;
+  color: var(--faint);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ---------- 都道府県の選択 ---------- */
+.picker {
   display: flex;
   flex-direction: column;
 }
 
-.pickerToggle {
-  display: none;
+.drawer {
+  position: absolute;
+  left: 48px;
+  bottom: 84px;
+  width: 324px;
+  max-height: calc(100% - 200px);
+  animation: drawerIn 0.25s ease-out;
+}
+
+@keyframes drawerIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.pickerInline {
+  align-self: start;
+}
+
+.close {
+  margin-left: 12px;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--faint);
 }
 
 .pickerBody {
@@ -277,7 +361,10 @@
 .pickerHead {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
+}
+
+.pickerHead h2 {
+  flex: 1;
 }
 
 .pickerHead h2 {
@@ -352,15 +439,33 @@
   text-decoration: underline;
 }
 
-/* ---------- グラフ ---------- */
-.chartWrap {
-  position: absolute;
-  left: 420px;
-  right: 160px;
-  bottom: 32px;
-  max-width: 860px;
+/* ---------- 比較セクション ---------- */
+.compare {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 48px 0;
 }
 
+.compareTitle {
+  font-size: 26px;
+  font-weight: 500;
+}
+
+.compareLead {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.compareGrid {
+  display: grid;
+  grid-template-columns: 324px 1fr;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+/* ---------- グラフ ---------- */
 .chartCard {
   padding: 16px 22px 14px;
 }
@@ -408,12 +513,12 @@
 
 .chartBody {
   position: relative;
-  height: 150px;
-  margin-top: 8px;
+  height: 360px;
+  margin-top: 12px;
 }
 
 .empty {
-  padding-top: 56px;
+  padding-top: 150px;
   text-align: center;
   color: var(--faint);
   font-size: 13px;
@@ -457,10 +562,6 @@
 
 /* ---------- タブレット・スマホ ---------- */
 @media (max-width: 1100px) {
-  .chartWrap {
-    left: 400px;
-    right: 100px;
-  }
   .yearBox {
     right: 96px;
   }
@@ -497,44 +598,33 @@
   .scrubber {
     display: none;
   }
-  .picker {
-    left: 12px;
-    right: 12px;
-    top: auto;
-    bottom: 236px;
-    width: auto;
-    max-height: none;
+  .dock {
+    left: 16px;
+    right: 16px;
+    bottom: 20px;
+    max-width: none;
   }
-  .pickerToggle {
-    display: flex;
-    justify-content: space-between;
-    padding: 10px 16px;
-    font-size: 13px;
-  }
-  .pickerToggle span {
-    color: var(--accent);
-  }
-  .pickerBody {
+  .dockList {
     display: none;
-    max-height: 45vh;
-    padding-top: 0;
   }
-  .pickerOpen .pickerBody {
-    display: block;
-  }
-  .chartWrap {
+  .drawer {
     left: 12px;
     right: 12px;
-    bottom: 12px;
+    bottom: 76px;
+    width: auto;
+    max-height: 60%;
+  }
+  .compare {
+    padding: 80px 16px 0;
+  }
+  .compareGrid {
+    grid-template-columns: 1fr;
   }
   .chartBody {
-    height: 130px;
+    height: 260px;
   }
   .tab {
     padding: 4px 9px;
     font-size: 11px;
-  }
-  .legend {
-    display: none;
   }
 }

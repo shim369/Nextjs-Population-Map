@@ -10,11 +10,20 @@ interface PrefecturePickerProps {
   selected: number[];
   onToggle: (prefCode: number) => void;
   onClear: () => void;
+  /** drawer：地図の上に開く引き出し / inline：比較セクションの中に置く */
+  variant?: 'drawer' | 'inline';
+  onClose?: () => void;
 }
 
-export const PrefecturePicker: React.FC<PrefecturePickerProps> = ({ available, selected, onToggle, onClear }) => {
+export const PrefecturePicker: React.FC<PrefecturePickerProps> = ({
+  available,
+  selected,
+  onToggle,
+  onClear,
+  variant = 'inline',
+  onClose,
+}) => {
   const [query, setQuery] = useState('');
-  const [open, setOpen] = useState(false);
   const list = useMemo(
     () =>
       PREFECTURES.filter((p) => available.includes(p.code)).filter(
@@ -24,16 +33,21 @@ export const PrefecturePicker: React.FC<PrefecturePickerProps> = ({ available, s
   );
 
   return (
-    <section className={`${styles.panel} ${styles.picker} ${open ? styles.pickerOpen : ''}`} aria-label="都道府県を選ぶ">
-      <button type="button" className={styles.pickerToggle} onClick={() => setOpen((v) => !v)} aria-expanded={open}>
-        都道府県を選ぶ <span>{selected.length}</span>
-      </button>
+    <section
+      className={`${styles.panel} ${styles.picker} ${variant === 'drawer' ? styles.drawer : styles.pickerInline}`}
+      aria-label="都道府県を選ぶ"
+    >
       <div className={styles.pickerBody}>
         <div className={styles.pickerHead}>
           <h2>都道府県を選ぶ</h2>
           <span className={styles.count}>
             {selected.length} / {available.length}
           </span>
+          {onClose && (
+            <button type="button" className={styles.close} onClick={onClose} aria-label="閉じる">
+              ×
+            </button>
+          )}
         </div>
         <input
           className={styles.search}
