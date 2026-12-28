@@ -1,41 +1,43 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# JINKO 3D — 日本の人口を地形で見る
 
-## Getting Started
+47都道府県の人口を3Dの柱で表し、スクロールで1920年から2020年までの変化をたどる Next.js アプリです。
+柱の高さが人口で、スクロールに合わせて年が進み、カメラが日本全体から首都圏、東北へと動きます。
+都道府県を選ぶと、柱とラベルに色が付き、下のグラフで総人口・年少人口・生産年齢人口・老年人口の推移を比べられます。
 
-First, run the development server:
+## 使っている技術
+
+- Next.js 14（App Router）。データはサーバー側で取得し、1日ごとに取り直します
+- three.js ＋ @react-three/fiber（47本の柱は InstancedMesh で1回の描画）
+- Chart.js ＋ react-chartjs-2（推移のグラフ）
+- Vitest ＋ Testing Library（テスト）
+
+## データ
+
+政府統計の総合窓口（e-Stat）の API で、国勢調査の時系列データ
+「年齢（3区分）別人口及び年齢別割合 － 全国，都道府県（大正9年～令和2年）」（統計表ID `0003410383`）を取得しています。
+
+このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
+
+## 始め方
 
 ```bash
+npm install
+cp .env.example .env.local   # ESTAT_APP_ID を書く
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`ESTAT_APP_ID` が無いときや、e-Stat から取得できなかったときは、仮のサンプルデータで表示します（画面右下に「サンプルデータを表示中」と出ます）。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### e-Stat のアプリケーションIDを取る
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+1. [e-Stat](https://www.e-stat.go.jp/) でユーザー登録してログインする
+2. マイページの「API機能（アプリケーションID発行）」で、名前とURL（ローカルなら `http://localhost/`）を入れて発行する
+3. 発行された appId を `.env.local`（Vercel なら Environment Variables）の `ESTAT_APP_ID` に入れる
 
-## Environment Configuration
-This project uses environment variables for configuration. Create a .env file in the root of your project and add the following variables:
+appId はサーバー側だけで使い、ブラウザには送りません。
 
-API_KEY=Your_RESAS_Api_Key
+## テスト
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+```bash
+npm test
+```
