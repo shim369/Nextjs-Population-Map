@@ -29,13 +29,15 @@ const rampColor = (t: number, out: THREE.Color) => {
   return out.copy(RAMP[i]).lerp(RAMP[i + 1], x - i);
 };
 
-// スクロールに合わせたカメラの位置（p: 進み具合）
+// スクロールに合わせたカメラの位置（p: 進み具合）。いちばん高い東京の柱の先端とラベルが画面に収まる距離にする
 const KEYS: { p: number; pos: [number, number, number]; target: [number, number, number] }[] = [
   { p: 0, pos: [2.0, 16, 13], target: [0.6, 0, -0.8] },
   { p: 0.35, pos: [3.0, 10, 14.5], target: [0.4, 0.4, -0.8] },
-  { p: 0.72, pos: [0.6, 4.4, 7.4], target: [2.2, 1.6, 0.0] },
-  { p: 1, pos: [6.8, 7.2, 5.8], target: [1.6, 0.8, -2.6] },
+  { p: 0.72, pos: [0.6, 5.4, 10.5], target: [1.7, 2.2, 0.0] },
+  { p: 1, pos: [8.5, 8.2, 10.5], target: [1.2, 2.1, -1.6] },
 ];
+// 縦長の画面（スマホ）では、年の表示と柱のラベルが重ならないよう少し引く
+const PORTRAIT_DISTANCE = 1.3;
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const tmpPos = new THREE.Vector3();
 const tmpTarget = new THREE.Vector3();
@@ -180,7 +182,7 @@ function Columns({ data, selected, progressRef, yearRange, maxValue, heightsRef 
 }
 
 function CameraRig({ progressRef }: { progressRef: MutableRefObject<number> }) {
-  const { camera } = useThree();
+  const { camera, size } = useThree();
   const look = useRef(new THREE.Vector3(0.6, 0, -0.8));
   const smoothP = useRef<number | null>(null);
   useFrame((_, delta) => {
@@ -190,6 +192,7 @@ function CameraRig({ progressRef }: { progressRef: MutableRefObject<number> }) {
     smoothP.current = next;
     const { pos, target } = cameraAt(next);
     camera.position.copy(pos);
+    if (size.width < size.height) camera.position.sub(target).multiplyScalar(PORTRAIT_DISTANCE).add(target);
     look.current.copy(target);
     camera.lookAt(look.current);
   });
