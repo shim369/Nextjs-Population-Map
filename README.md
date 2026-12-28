@@ -2,7 +2,7 @@
 
 **English** | [日本語](README.ja.md)
 
-**▶ Demo: https://next-resasapi.vercel.app**
+**▶ Demo: https://nextjs-population-map.vercel.app**
 
 A 3D map of Japan's population, built with Next.js, TypeScript and three.js.
 Each of the 47 prefectures is a column as tall as its population. Scroll to move from 1920 to 2020 and watch the columns rise and fall.

@@ -2,7 +2,7 @@
 
 [English](README.md) | **日本語**
 
-**▶ デモ: https://next-resasapi.vercel.app**
+**▶ デモ: https://nextjs-population-map.vercel.app**
 
 日本の人口を3Dの地図で見る、Next.js・TypeScript・three.js のアプリです。
 47都道府県の人口を柱の高さで表し、スクロールすると1920年から2020年まで、柱が伸び縮みします。
