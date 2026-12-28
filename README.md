@@ -6,7 +6,7 @@
 
 ## 使っている技術
 
-- Next.js 14（App Router）。データはサーバー側で取得し、1日ごとに取り直します
+- Next.js 16（App Router）。データはサーバー側で取得し、1日ごとに取り直します
 - three.js ＋ @react-three/fiber（47本の柱は InstancedMesh で1回の描画）
 - Chart.js ＋ react-chartjs-2（推移のグラフ）
 - Vitest ＋ Testing Library（テスト）
