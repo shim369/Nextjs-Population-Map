@@ -38,6 +38,8 @@ const KEYS: { p: number; pos: [number, number, number]; target: [number, number,
 ];
 // 縦長の画面（スマホ）では、年の表示と柱のラベルが重ならないよう少し引く
 const PORTRAIT_DISTANCE = 1.3;
+// 背の低いスマホでは、東京のラベルが年の表示より下に来るよう、3D地図を下にずらす（px）
+const portraitShift = (height: number) => Math.max(0, 212 - height * 0.235);
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const tmpPos = new THREE.Vector3();
 const tmpTarget = new THREE.Vector3();
@@ -185,6 +187,13 @@ function CameraRig({ progressRef }: { progressRef: MutableRefObject<number> }) {
   const { camera, size } = useThree();
   const look = useRef(new THREE.Vector3(0.6, 0, -0.8));
   const smoothP = useRef<number | null>(null);
+  useLayoutEffect(() => {
+    const { width, height } = size;
+    const shift = width < height ? portraitShift(height) : 0;
+    const cam = camera as THREE.PerspectiveCamera;
+    if (shift > 0) cam.setViewOffset(width, height, 0, -shift, width, height);
+    else cam.clearViewOffset();
+  }, [camera, size]);
   useFrame((_, delta) => {
     // 最初のフレームは、いまのスクロール位置から始める
     const prev = smoothP.current ?? progressRef.current;
