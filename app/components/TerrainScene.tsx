@@ -182,10 +182,13 @@ function Columns({ data, selected, progressRef, yearRange, maxValue, heightsRef 
 function CameraRig({ progressRef }: { progressRef: MutableRefObject<number> }) {
   const { camera } = useThree();
   const look = useRef(new THREE.Vector3(0.6, 0, -0.8));
-  const smoothP = useRef(progressRef.current);
+  const smoothP = useRef<number | null>(null);
   useFrame((_, delta) => {
-    smoothP.current += (progressRef.current - smoothP.current) * (1 - Math.pow(0.002, delta));
-    const { pos, target } = cameraAt(smoothP.current);
+    // 最初のフレームは、いまのスクロール位置から始める
+    const prev = smoothP.current ?? progressRef.current;
+    const next = prev + (progressRef.current - prev) * (1 - Math.pow(0.002, delta));
+    smoothP.current = next;
+    const { pos, target } = cameraAt(next);
     camera.position.copy(pos);
     look.current.copy(target);
     camera.lookAt(look.current);
