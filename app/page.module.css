@@ -29,11 +29,23 @@
   top: 0;
   display: flex;
   flex-direction: column;
-  padding: 0 0 0 14px;
-  margin-top: -46px;
+  /* --raise: ほかの文字と重なるときに、線を伸ばして上に逃がす量 */
+  padding: 0 0 var(--raise, 0px) 14px;
+  margin-top: calc(-46px - var(--raise, 0px));
   border-left: 1px solid var(--c);
   transition: opacity 0.3s;
   white-space: nowrap;
+}
+.label[data-side='left'] {
+  padding-left: 0;
+  padding-right: 14px;
+  border-left: none;
+  border-right: 1px solid var(--c);
+  text-align: right;
+}
+.label[data-side='left']::before {
+  left: auto;
+  right: -4px;
 }
 
 .label::before {
@@ -121,6 +133,7 @@
 }
 
 .title {
+  width: fit-content;
   margin-top: 10px;
   font-size: clamp(32px, 4vw, 44px);
   font-weight: 500;

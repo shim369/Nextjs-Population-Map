@@ -34,6 +34,8 @@ export default function Explorer({ data, source, error }: ExplorerProps) {
   const progressRef = useRef(0);
   const scrollyRef = useRef<HTMLDivElement>(null);
   const labelRefs = useRef<Record<number, HTMLDivElement | null>>({});
+  const titleRef = useRef<HTMLHeadingElement>(null);
+  const yearBoxRef = useRef<HTMLDivElement>(null);
 
   // スクロール量 → 進み具合（0〜1）
   useEffect(() => {
@@ -107,6 +109,8 @@ export default function Explorer({ data, source, error }: ExplorerProps) {
               yearRange={range}
               maxValue={max}
               labelRefs={labelRefs}
+              titleRef={titleRef}
+              yearBoxRef={yearBoxRef}
             />
             <div className={styles.labels} aria-hidden="true">
               {selected.map((code) => {
@@ -146,7 +150,7 @@ export default function Explorer({ data, source, error }: ExplorerProps) {
 
           <div className={styles.hero} style={{ opacity: clamp01(1 - progress * 5), pointerEvents: progress > 0.2 ? 'none' : undefined }}>
             <p className={styles.eyebrow}>POPULATION TERRAIN</p>
-            <h1 className={styles.title}>
+            <h1 ref={titleRef} className={styles.title}>
               人口は、
               <br />
               地形になる。
@@ -158,7 +162,7 @@ export default function Explorer({ data, source, error }: ExplorerProps) {
             </p>
           </div>
 
-          <div className={styles.yearBox} aria-live="polite">
+          <div ref={yearBoxRef} className={styles.yearBox} aria-live="polite">
             <p className={styles.year}>{shownYear}</p>
             <p className={styles.yearSub}>全国 {formatPeople(nationTotal)}</p>
             {largest && (

@@ -1,11 +1,13 @@
 'use client';
 
-import React, { MutableRefObject, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import React, { MutableRefObject, RefObject, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { PrefecturesData } from '../../types';
 import { PREFECTURES, silhouettePoints, toWorld } from '../lib/prefectures';
 import { colorFor, valueAt } from '../lib/series';
+import { LabelPlacement, placeLabels, Rect } from '../lib/labelLayout';
+import { fitPortraitView, PORTRAIT_TARGET, portraitDirection, portraitSafeArea } from '../lib/portraitView';
 
 export interface TerrainSceneProps {
   data: PrefecturesData[];
@@ -16,10 +18,14 @@ export interface TerrainSceneProps {
   maxValue: number;
   /** 選んだ県のラベル要素。3D上の柱の先端に合わせて位置を動かす */
   labelRefs: MutableRefObject<Record<number, HTMLDivElement | null>>;
+  /** ラベルが重ならないようによける、見出しと年の表示 */
+  titleRef: RefObject<HTMLHeadingElement | null>;
+  yearBoxRef: RefObject<HTMLDivElement | null>;
 }
 
 const MAX_HEIGHT = 5.6;
 const RADIUS = 0.19;
+const FOG_COLOR = '#070c22';
 
 // 柱の色：低い→青、中→水色、高い→紫→ピンク
 const RAMP = ['#1b3a9e', '#2f8cff', '#46e6ff', '#7c6cff', '#ff4fd8'].map((c) => new THREE.Color(c));
@@ -36,10 +42,6 @@ const KEYS: { p: number; pos: [number, number, number]; target: [number, number,
   { p: 0.72, pos: [0.6, 5.4, 10.5], target: [1.7, 2.2, 0.0] },
   { p: 1, pos: [8.5, 8.2, 10.5], target: [1.2, 2.1, -1.6] },
 ];
-// 縦長の画面（スマホ）では、年の表示と柱のラベルが重ならないよう少し引く
-const PORTRAIT_DISTANCE = 1.3;
-// 背の低いスマホでは、東京のラベルが年の表示より下に来るよう、3D地図を下にずらす（px）
-const portraitShift = (height: number) => Math.max(0, 212 - height * 0.235);
 const smooth = (t: number) => t * t * (3 - 2 * t);
 const tmpPos = new THREE.Vector3();
 const tmpTarget = new THREE.Vector3();
@@ -96,7 +98,7 @@ function OkinawaFrame() {
   );
 }
 
-interface ColumnsProps extends Omit<TerrainSceneProps, 'labelRefs'> {
+interface ColumnsProps extends Omit<TerrainSceneProps, 'labelRefs' | 'titleRef' | 'yearBoxRef'> {
   heightsRef: MutableRefObject<number[]>;
 }
 
@@ -183,55 +185,147 @@ function Columns({ data, selected, progressRef, yearRange, maxValue, heightsRef 
   );
 }
 
-function CameraRig({ progressRef }: { progressRef: MutableRefObject<number> }) {
+// 縦長の画面では、この数だけスクロールの途中の位置を前もって計算し、間はなめらかにつなぐ
+const PORTRAIT_STEPS = 24;
+
+type CameraRigProps = Pick<TerrainSceneProps, 'data' | 'progressRef' | 'yearRange' | 'maxValue'>;
+
+function CameraRig({ data, progressRef, yearRange, maxValue }: CameraRigProps) {
   const { camera, size } = useThree();
-  const look = useRef(new THREE.Vector3(0.6, 0, -0.8));
+  const fog = useRef<THREE.Fog>(null);
   const smoothP = useRef<number | null>(null);
+  const direction = useMemo(() => new THREE.Vector3(), []);
+  const { width, height } = size;
+  // 縦長の画面（スマホなど）では、日本全体がいつも画面に収まるようにする
+  const portraitViews = useMemo(() => {
+    if (width >= height) return null;
+    const ground = silhouettePoints().map(([x, z]) => new THREE.Vector3(x, 0, z));
+    const columns = PREFECTURES.map((p) => {
+      const [x, z] = toWorld(p.lat, p.lon);
+      return { x, z, series: data.find((d) => d.prefCode === p.code)?.populationData.total ?? [] };
+    });
+    return Array.from({ length: PORTRAIT_STEPS + 1 }, (_, i) => {
+      const p = i / PORTRAIT_STEPS;
+      const year = yearFromProgress(p, yearRange);
+      // 最初の画面では、左の見出しをよけて右に寄せる
+      const alignRight = 0.5 * Math.max(0, 1 - p / 0.25);
+      const tops = columns.map((c) => new THREE.Vector3(c.x, (valueAt(c.series, year) / maxValue) * MAX_HEIGHT, c.z));
+      return fitPortraitView([...ground, ...tops], portraitDirection(p), width, height, portraitSafeArea(width), alignRight);
+    });
+  }, [data, yearRange, maxValue, width, height]);
+
   useLayoutEffect(() => {
-    const { width, height } = size;
-    const shift = width < height ? portraitShift(height) : 0;
-    const cam = camera as THREE.PerspectiveCamera;
-    if (shift > 0) cam.setViewOffset(width, height, 0, -shift, width, height);
-    else cam.clearViewOffset();
-  }, [camera, size]);
+    if (!portraitViews) (camera as THREE.PerspectiveCamera).clearViewOffset();
+  }, [camera, portraitViews]);
+
   useFrame((_, delta) => {
     // 最初のフレームは、いまのスクロール位置から始める
     const prev = smoothP.current ?? progressRef.current;
     const next = prev + (progressRef.current - prev) * (1 - Math.pow(0.002, delta));
     smoothP.current = next;
+    if (portraitViews) {
+      const at = Math.min(1, Math.max(0, next)) * PORTRAIT_STEPS;
+      const i = Math.min(Math.floor(at), PORTRAIT_STEPS - 1);
+      const a = portraitViews[i];
+      const b = portraitViews[i + 1];
+      const mix = (from: number, to: number) => from + (to - from) * (at - i);
+      const distance = mix(a.distance, b.distance);
+      camera.position.copy(PORTRAIT_TARGET).addScaledVector(portraitDirection(next, direction), distance);
+      camera.lookAt(PORTRAIT_TARGET);
+      (camera as THREE.PerspectiveCamera).setViewOffset(
+        width,
+        height,
+        -mix(a.offsetX, b.offsetX),
+        -mix(a.offsetY, b.offsetY),
+        width,
+        height
+      );
+      // 引いたぶん、霧も遠くへずらす
+      if (fog.current) {
+        fog.current.near = distance;
+        fog.current.far = distance + 24;
+      }
+      return;
+    }
     const { pos, target } = cameraAt(next);
     camera.position.copy(pos);
-    if (size.width < size.height) camera.position.sub(target).multiplyScalar(PORTRAIT_DISTANCE).add(target);
-    look.current.copy(target);
-    camera.lookAt(look.current);
+    camera.lookAt(target);
+    if (fog.current) {
+      fog.current.near = 18;
+      fog.current.far = 42;
+    }
   });
-  return null;
+
+  return (
+    <>
+      <fog ref={fog} attach="fog" args={[FOG_COLOR, 18, 42]} />
+      <gridHelper
+        key={portraitViews ? 'portrait' : 'landscape'}
+        args={portraitViews ? [90, 90, '#1a2a66', '#0f1a44'] : [30, 30, '#1a2a66', '#0f1a44']}
+        position={[0.5, -0.001, -1]}
+      />
+    </>
+  );
 }
 
-function Labels({
-  selected,
-  heightsRef,
-  labelRefs,
-}: {
-  selected: number[];
+type LabelsProps = Pick<TerrainSceneProps, 'selected' | 'labelRefs' | 'titleRef' | 'yearBoxRef' | 'progressRef'> & {
   heightsRef: MutableRefObject<number[]>;
-  labelRefs: MutableRefObject<Record<number, HTMLDivElement | null>>;
-}) {
-  const { camera, size } = useThree();
+};
+
+function Labels({ selected, heightsRef, labelRefs, titleRef, yearBoxRef, progressRef }: LabelsProps) {
+  const { camera, size, gl } = useThree();
   const v = useMemo(() => new THREE.Vector3(), []);
+  const placements = useRef(new Map<number, LabelPlacement>());
   useFrame(() => {
-    selected.forEach((code) => {
+    const canvas = gl.domElement.getBoundingClientRect();
+    const avoid: Rect[] = [];
+    // 見出しは、スクロールして消えたあとはよけない
+    [progressRef.current < 0.2 ? titleRef.current : null, yearBoxRef.current].forEach((el) => {
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      avoid.push({
+        left: r.left - canvas.left,
+        right: r.right - canvas.left,
+        top: r.top - canvas.top,
+        bottom: r.bottom - canvas.top,
+      });
+    });
+    const shown = selected.flatMap((code) => {
       const el = labelRefs.current[code];
       const i = PREFECTURES.findIndex((p) => p.code === code);
-      if (!el || i < 0) return;
+      if (!el || i < 0) return [];
       const p = PREFECTURES[i];
       const [x, z] = toWorld(p.lat, p.lon);
       v.set(x, heightsRef.current[i] ?? 0, z).project(camera);
       const visible = v.z < 1 && Math.abs(v.x) < 1.1 && Math.abs(v.y) < 1.1;
-      const sx = ((v.x + 1) / 2) * size.width;
-      const sy = ((1 - v.y) / 2) * size.height;
       el.style.opacity = visible ? '1' : '0';
-      el.style.transform = `translate3d(${sx.toFixed(1)}px, ${sy.toFixed(1)}px, 0)`;
+      if (!visible) return [];
+      const previous = placements.current.get(code);
+      return [
+        {
+          code,
+          el,
+          x: ((v.x + 1) / 2) * size.width,
+          y: ((1 - v.y) / 2) * size.height,
+          width: el.offsetWidth,
+          height: el.offsetHeight - (previous?.raise ?? 0),
+          previous,
+        },
+      ];
+    });
+    placeLabels(shown, avoid, size.width).forEach((place, i) => {
+      const { code, el, x, y, previous } = shown[i];
+      if (previous?.side !== place.side || previous.raise !== place.raise || !el.dataset.side) {
+        el.dataset.side = place.side;
+        el.style.setProperty('--raise', `${place.raise}px`);
+        placements.current.set(code, place);
+      }
+      const flip = place.side === 'left' ? ' translateX(-100%)' : '';
+      el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0)${flip}`;
+    });
+    // 選択を外した県の位置は忘れる（選び直したときは新しい要素になる）
+    placements.current.forEach((_, code) => {
+      if (!selected.includes(code)) placements.current.delete(code);
     });
   });
   return null;
@@ -247,16 +341,33 @@ export default function TerrainScene(props: TerrainSceneProps) {
       aria-label="都道府県の人口を柱の高さで表した3D地図"
       role="img"
     >
-      <fog attach="fog" args={['#070c22', 18, 42]} />
       <ambientLight intensity={0.55} />
       <directionalLight position={[-6, 12, 6]} intensity={1.6} />
       <directionalLight position={[8, 4, -6]} intensity={0.5} color="#7c6cff" />
-      <gridHelper args={[30, 30, '#1a2a66', '#0f1a44']} position={[0.5, -0.001, -1]} />
       <Dots />
       <OkinawaFrame />
-      <Columns {...props} heightsRef={heightsRef} />
-      <CameraRig progressRef={props.progressRef} />
-      <Labels selected={props.selected} heightsRef={heightsRef} labelRefs={props.labelRefs} />
+      <Columns
+        data={props.data}
+        selected={props.selected}
+        progressRef={props.progressRef}
+        yearRange={props.yearRange}
+        maxValue={props.maxValue}
+        heightsRef={heightsRef}
+      />
+      <CameraRig
+        data={props.data}
+        progressRef={props.progressRef}
+        yearRange={props.yearRange}
+        maxValue={props.maxValue}
+      />
+      <Labels
+        selected={props.selected}
+        heightsRef={heightsRef}
+        labelRefs={props.labelRefs}
+        titleRef={props.titleRef}
+        yearBoxRef={props.yearBoxRef}
+        progressRef={props.progressRef}
+      />
     </Canvas>
   );
 }
