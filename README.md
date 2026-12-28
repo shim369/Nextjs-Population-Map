@@ -1,43 +1,82 @@
-# JINKO 3D — 日本の人口を地形で見る
+# JINKO 3D
 
-47都道府県の人口を3Dの柱で表し、スクロールで1920年から2020年までの変化をたどる Next.js アプリです。
-柱の高さが人口で、スクロールに合わせて年が進み、カメラが日本全体から首都圏、東北へと動きます。
-都道府県を選ぶと、柱とラベルに色が付き、下のグラフで総人口・年少人口・生産年齢人口・老年人口の推移を比べられます。
+**English** | [日本語](README.ja.md)
 
-## 使っている技術
+**▶ Demo: https://next-resasapi.vercel.app**
 
-- Next.js 16（App Router）。データはサーバー側で取得し、1日ごとに取り直します
-- three.js ＋ @react-three/fiber（47本の柱は InstancedMesh で1回の描画）
-- Chart.js ＋ react-chartjs-2（推移のグラフ）
-- Vitest ＋ Testing Library（テスト）
+A 3D map of Japan's population, built with Next.js, TypeScript and three.js.
+Each of the 47 prefectures is a column as tall as its population. Scroll to move from 1920 to 2020 and watch the columns rise and fall.
+The data is Japan's national census, from the [e-Stat](https://www.e-stat.go.jp/) API. The page itself is in Japanese.
 
-## データ
+![The map in 1920: a column for each prefecture, with Tokyo, Osaka and Akita highlighted](docs/screenshots/top.jpg)
 
-政府統計の総合窓口（e-Stat）の API で、国勢調査の時系列データ
-「年齢（3区分）別人口及び年齢別割合 － 全国，都道府県（大正9年～令和2年）」（統計表ID `0003410383`）を取得しています。
+| 1980 | Comparing prefectures |
+| --- | --- |
+| ![The map in 1980: Tokyo and Osaka now tower over the other prefectures](docs/screenshots/1980.jpg) | ![Line chart of the total population of Tokyo, Osaka and Akita from 1920 to 2020](docs/screenshots/compare.jpg) |
 
-このサービスは、政府統計総合窓口(e-Stat)のAPI機能を使用していますが、サービスの内容は国によって保証されたものではありません。
+## Features
 
-## 始め方
+- **Scroll through a century.** The year follows the scroll position, and the camera moves from the whole country to the Tokyo area and then Tohoku. The timeline on the right jumps straight to a year.
+- **Pick prefectures.** Selected prefectures get their own color and a label on the map.
+- **Compare them in a chart.** Total population, children (0–14), working age (15–64) and elderly (65+).
+- **Sample mode.** Without an e-Stat ID, or if e-Stat cannot be reached, the page shows made-up sample data and says so on screen.
+
+## Tech stack
+
+| | |
+| --- | --- |
+| Framework | Next.js 16 (App Router) / React 19 |
+| Language | TypeScript |
+| 3D | three.js / @react-three/fiber (columns drawn with `InstancedMesh`) |
+| Chart | Chart.js / react-chartjs-2 |
+| Test | Vitest / Testing Library |
+| Hosting | Vercel |
+
+## Getting started
+
+Node.js 24 is recommended.
 
 ```bash
 npm install
-cp .env.example .env   # ESTAT_APP_ID を書く
-npm run dev
+cp .env.example .env   # fill in ESTAT_APP_ID
+npm run dev            # http://localhost:3000
 ```
 
-`ESTAT_APP_ID` が無いときや、e-Stat から取得できなかったときは、仮のサンプルデータで表示します（画面右下に「サンプルデータを表示中」と出ます）。
+| Variable | Meaning |
+| --- | --- |
+| `ESTAT_APP_ID` | e-Stat application ID. Without it, the page shows sample data |
+| `ESTAT_STATS_DATA_ID` | Statistics table ID. Optional, defaults to `0003410383` |
 
-### e-Stat のアプリケーションIDを取る
+The ID is used only on the server and is never sent to the browser. `.env` is not committed.
 
-1. [e-Stat](https://www.e-stat.go.jp/) でユーザー登録してログインする
-2. マイページの「API機能（アプリケーションID発行）」で、名前とURL（ローカルなら `http://localhost/`）を入れて発行する
-3. 発行された appId を `.env`（Vercel なら Environment Variables）の `ESTAT_APP_ID` に入れる
+### Getting an e-Stat application ID
 
-appId はサーバー側だけで使い、ブラウザには送りません。
+1. Register at [e-Stat](https://www.e-stat.go.jp/) and log in.
+2. On My Page, open 「API機能（アプリケーションID発行）」, enter a name and a URL (`http://localhost/` for local use), and issue an ID.
+3. Set it as `ESTAT_APP_ID` in `.env`, or in Environment Variables on Vercel.
 
-## テスト
+## Commands
 
-```bash
-npm test
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Build for production |
+| `npm start` | Serve the production build |
+| `npm test` | Run the tests |
+| `npm run lint` | Run ESLint |
+
+## Project structure
+
 ```
+app/page.tsx           loads the data on the server, refreshed once a day
+app/components/        3D map, year timeline, prefecture picker, chart
+app/lib/estat.ts       e-Stat API access and parsing
+app/lib/population.ts  chooses between e-Stat and sample data
+app/lib/sample.ts      sample data
+```
+
+## Data
+
+Census time series by age group (three groups) and prefecture, 1920–2020, taken every five years: e-Stat table `0003410383`. Years between surveys are interpolated.
+
+This service uses the API of e-Stat, the portal site of official statistics of Japan. The Japanese government does not guarantee the content of this service.
