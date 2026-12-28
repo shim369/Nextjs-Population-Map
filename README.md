@@ -22,7 +22,7 @@
 
 ```bash
 npm install
-cp .env.example .env.local   # ESTAT_APP_ID を書く
+cp .env.example .env   # ESTAT_APP_ID を書く
 npm run dev
 ```
 
@@ -32,7 +32,7 @@ npm run dev
 
 1. [e-Stat](https://www.e-stat.go.jp/) でユーザー登録してログインする
 2. マイページの「API機能（アプリケーションID発行）」で、名前とURL（ローカルなら `http://localhost/`）を入れて発行する
-3. 発行された appId を `.env.local`（Vercel なら Environment Variables）の `ESTAT_APP_ID` に入れる
+3. 発行された appId を `.env`（Vercel なら Environment Variables）の `ESTAT_APP_ID` に入れる
 
 appId はサーバー側だけで使い、ブラウザには送りません。
 
