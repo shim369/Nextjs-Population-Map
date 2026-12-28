@@ -460,7 +460,8 @@
 
 .compareGrid {
   display: grid;
-  grid-template-columns: 324px 1fr;
+  /* 1fr だけだと、画面を狭めたときにグラフの canvas が縮まず、ページが横に広がってしまう */
+  grid-template-columns: 324px minmax(0, 1fr);
   gap: 24px;
   margin-top: 28px;
 }
@@ -480,6 +481,7 @@
 
 .tabs {
   display: flex;
+  flex-wrap: wrap;
   gap: 4px;
 }
 
@@ -618,7 +620,7 @@
     padding: 80px 16px 0;
   }
   .compareGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .chartBody {
     height: 260px;
